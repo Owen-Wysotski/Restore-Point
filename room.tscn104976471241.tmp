@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dseys77imu0wo"]
+
+[ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://light.gd" id="1_88gup"]
+[ext_resource type="PackedScene" uid="uid://d0j6npstsnb1a" path="res://player.tscn" id="1_bisa2"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_88gup"]
+points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="Gradient" id="Gradient_j5buv"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_215db"]
+gradient = SubResource("Gradient_j5buv")
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_bisa2"]
+points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_4o3f6"]
+points = PackedVector2Array(-1042, -296, -86, -194, -153, 493, -990, 356, -201, 380, -151, -135, -1047, -187)
+
+[node name="room" type="Node2D" unique_id=54153842]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1810123190]
+position = Vector2(115, 134)
+
+[node name="RigidBody2D" type="Area2D" parent="." unique_id=1611756666]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=148367133]
+shape = SubResource("ConvexPolygonShape2D_88gup")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=326871594]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D2" type="Area2D" parent="." unique_id=1748857904]
+position = Vector2(149, 36)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D2" unique_id=1438532879]
+shape = SubResource("ConvexPolygonShape2D_bisa2")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D2" unique_id=1631895486]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1170360609]
+position = Vector2(-76, 46)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=987577460]
+position = Vector2(669, -49)
+shape = SubResource("ConvexPolygonShape2D_4o3f6")
+
+[node name="Player" parent="." unique_id=720166434 instance=ExtResource("1_bisa2")]
+position = Vector2(188, -33)
+
+[node name="Light" type="Node2D" parent="Player" unique_id=634967924 node_paths=PackedStringArray("colliders")]
+script = ExtResource("1_88gup")
+colliders = [NodePath("../../Area2D"), NodePath("../../RigidBody2D"), NodePath("../../RigidBody2D2")]

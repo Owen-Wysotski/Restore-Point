@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://dseys77imu0wo"]
+
+[ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://light.gd" id="1_88gup"]
+[ext_resource type="PackedScene" uid="uid://d0j6npstsnb1a" path="res://player.tscn" id="1_bisa2"]
+[ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_shape.gd" id="3_4o3f6"]
+[ext_resource type="Shader" uid="uid://cpn8qljdfelim" path="res://cutout.gdshader" id="3_v5vuv"]
+
+[sub_resource type="Gradient" id="Gradient_j5buv"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_215db"]
+gradient = SubResource("Gradient_j5buv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v5vuv"]
+shader = ExtResource("3_v5vuv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4o3f6"]
+shader = ExtResource("3_v5vuv")
+
+[node name="room" type="Node2D" unique_id=54153842]
+
+[node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=1194949942]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D" unique_id=617723357]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=326871594]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D2" type="StaticBody2D" parent="." unique_id=1392938882]
+position = Vector2(149, 36)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D2" unique_id=1791063948]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D2" unique_id=1631895486]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D3" type="StaticBody2D" parent="." unique_id=1470592587]
+position = Vector2(-157, 171)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D3" unique_id=1325030902]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D3" unique_id=379118473]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D4" type="StaticBody2D" parent="." unique_id=709068250]
+position = Vector2(-176, 27)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D4" unique_id=1984804653]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D4" unique_id=1101276586]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D5" type="StaticBody2D" parent="." unique_id=1696095776]
+position = Vector2(58, 221)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D5" unique_id=1936578979]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D5" unique_id=385363721]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D6" type="StaticBody2D" parent="." unique_id=2081277673]
+position = Vector2(240, 148)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D6" unique_id=2110096976]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D6" unique_id=993972117]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D7" type="StaticBody2D" parent="." unique_id=560313471]
+position = Vector2(-81, 275)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D7" unique_id=1113241985]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D7" unique_id=1088616780]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D8" type="StaticBody2D" parent="." unique_id=373133292]
+position = Vector2(211, 265)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D8" unique_id=787628368]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D8" unique_id=74909486]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D9" type="StaticBody2D" parent="." unique_id=1626394132]
+position = Vector2(315, -1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D9" unique_id=1324340929]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D9" unique_id=2125044757]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="RigidBody2D10" type="StaticBody2D" parent="." unique_id=849568418]
+position = Vector2(184, -95)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D10" unique_id=509334587]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D10" unique_id=1577574927]
+texture = SubResource("GradientTexture2D_215db")
+
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=1524371753]
+position = Vector2(-63, 46)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1080501150]
+polygon = PackedVector2Array(-380, -242, 589, -236, 594, -199, -333, -195, -327, 311, 651, 307, 600, -264, 676, -257, 746, 355, -381, 361)
+
+[node name="Polygon2D" type="Polygon2D" parent="Area2D" unique_id=1921935871]
+polygon = PackedVector2Array(-380, -242, 589, -236, 594, -199, -333, -195, -327, 311, 651, 307, 600, -264, 676, -257, 746, 355, -381, 361)
+
+[node name="Player" parent="." unique_id=1601235927 instance=ExtResource("1_bisa2")]
+position = Vector2(5, 86)
+
+[node name="Light" type="Node2D" parent="Player" unique_id=634967924 node_paths=PackedStringArray("colliders", "vision_shape")]
+z_index = -5
+script = ExtResource("1_88gup")
+colliders = [NodePath("../../RigidBody2D"), NodePath("../../RigidBody2D2"), NodePath("../../Area2D"), NodePath("../../RigidBody2D3"), NodePath("../../RigidBody2D4"), NodePath("../../RigidBody2D5"), NodePath("../../RigidBody2D6"), NodePath("../../RigidBody2D7"), NodePath("../../RigidBody2D8"), NodePath("../../RigidBody2D9"), NodePath("../../RigidBody2D10")]
+vision_shape = NodePath("../../VisionShape")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1810123190]
+
+[node name="UnseenArea" type="Polygon2D" parent="." unique_id=22069339]
+clip_children = 1
+material = SubResource("ShaderMaterial_v5vuv")
+color = Color(0, 0, 0, 0.49411765)
+polygon = PackedVector2Array(-744, 527, 779, 581, 744, -451, -787, -416)
+
+[node name="VisionShape" type="Polygon2D" parent="." unique_id=163087112 node_paths=PackedStringArray("unseen_area")]
+material = SubResource("ShaderMaterial_4o3f6")
+color = Color(0, 0.9411765, 0, 1)
+script = ExtResource("3_4o3f6")
+unseen_area = NodePath("../UnseenArea")

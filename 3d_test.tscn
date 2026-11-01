@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b1105qrb1s85u"]
+
+[ext_resource type="PackedScene" uid="uid://dseys77imu0wo" path="res://room.tscn" id="1_g22v7"]
+
+[node name="3d test" type="Node3D" unique_id=15049879]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1550161280]
+
+[node name="room" parent="CanvasLayer" unique_id=54153842 instance=ExtResource("1_g22v7")]
