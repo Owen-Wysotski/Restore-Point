@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://dseys77imu0wo"]
 
-[ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://light.gd" id="1_88gup"]
+[ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_calculator.gd" id="1_88gup"]
 [ext_resource type="PackedScene" uid="uid://d0j6npstsnb1a" path="res://player.tscn" id="1_bisa2"]
 [ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_shape.gd" id="3_4o3f6"]
 
-[sub_resource type="Gradient" id="Gradient_j5buv"]
+[sub_resource type="Gradient" id="Gradient_4o3f6"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_215db"]
-gradient = SubResource("Gradient_j5buv")
+gradient = SubResource("Gradient_4o3f6")
 
-[sub_resource type="Shader" id="Shader_4o3f6"]
+[sub_resource type="Shader" id="Shader_v5vuv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v5vuv"]
 render_priority = 0
-shader = SubResource("Shader_4o3f6")
+shader = SubResource("Shader_v5vuv")
 
 [node name="room" type="Node2D" unique_id=54153842]
 
@@ -110,10 +110,9 @@ texture = SubResource("GradientTexture2D_215db")
 [node name="Player" parent="." unique_id=1601235927 instance=ExtResource("1_bisa2")]
 position = Vector2(5, 86)
 
-[node name="Light" type="Node2D" parent="Player" unique_id=634967924 node_paths=PackedStringArray("colliders", "vision_shape")]
+[node name="Light" type="Node2D" parent="Player" unique_id=634967924 node_paths=PackedStringArray("vision_shape")]
 z_index = -5
 script = ExtResource("1_88gup")
-colliders = [NodePath("../../RigidBody2D"), NodePath("../../RigidBody2D2"), NodePath("../../RigidBody2D3"), NodePath("../../RigidBody2D4"), NodePath("../../RigidBody2D5"), NodePath("../../RigidBody2D6"), NodePath("../../RigidBody2D7"), NodePath("../../RigidBody2D8"), NodePath("../../RigidBody2D9"), NodePath("../../RigidBody2D10"), NodePath("../../Area2D")]
 vision_shape = NodePath("../../VisionShape")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1810123190]

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://b1105qrb1s85u"]
+
+[ext_resource type="Script" uid="uid://bwtk60p4ygrr1" path="res://player_3d.gd" id="1_7lhb3"]
+[ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_calculator.gd" id="2_7lhb3"]
+[ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_shape.gd" id="3_o1qma"]
+[ext_resource type="PackedScene" uid="uid://ckb3flpyg57cg" path="res://wall.tscn" id="5_o1qma"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7lhb3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7lhb3"]
+size = Vector3(0.26234436, 1, 0.9400482)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_215db"]
+
+[sub_resource type="Shader" id="Shader_4o3f6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_buu1m"]
+render_priority = 0
+shader = SubResource("Shader_4o3f6")
+
+[node name="3d test" type="Node3D" unique_id=15049879]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1352100824]
+transform = Transform3D(1, 0, 0, 0, -0.34066072, 0.9401863, 0, -0.9401863, -0.34066072, 0, 2.5663872, 0)
+
+[node name="Player3D" type="CharacterBody3D" parent="." unique_id=1293661694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.235657, 0, 0)
+motion_mode = 1
+script = ExtResource("1_7lhb3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player3D" unique_id=172117491]
+mesh = SubResource("CapsuleMesh_7lhb3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player3D/MeshInstance3D" unique_id=414360555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.258873, 0, -0.31217194)
+mesh = SubResource("BoxMesh_7lhb3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D" unique_id=2016288724]
+shape = SubResource("CapsuleShape3D_215db")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1550161280]
+
+[node name="VisionCalculator" type="Node2D" parent="CanvasLayer" unique_id=1495000953 node_paths=PackedStringArray("actor", "vision_shape")]
+z_index = -5
+position = Vector2(5, 86)
+script = ExtResource("2_7lhb3")
+actor = NodePath("../../Player3D")
+eye_height = null
+vision_mask = null
+vision_shape = NodePath("../VisionShape")
+debug = null
+fov_angle = null
+vision_range = 300.0
+
+[node name="UnseenArea" type="Polygon2D" parent="CanvasLayer" unique_id=929109328]
+clip_children = 1
+material = SubResource("ShaderMaterial_buu1m")
+color = Color(0, 0, 0, 0.49411765)
+polygon = PackedVector2Array(-744, 527, 779, 581, 744, -451, -787, -416)
+
+[node name="VisionShape" type="Polygon2D" parent="CanvasLayer" unique_id=1014198905 node_paths=PackedStringArray("unseen_area", "unseen_display")]
+color = Color(1, 1, 1, 0.20784314)
+script = ExtResource("3_o1qma")
+unseen_area = NodePath("../UnseenArea")
+unseen_display = NodePath("../Unseen display")
+
+[node name="Unseen display" type="Node2D" parent="CanvasLayer" unique_id=1351039761]
+z_index = 1
+
+[node name="Wall" parent="." unique_id=1536517412 instance=ExtResource("5_o1qma")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1294826891]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.003129, 0)
+projection = 1
+size = 10.0

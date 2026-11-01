@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ckb3flpyg57cg"]
+
+[ext_resource type="Script" uid="uid://8bm6qdaidu5v" path="res://wall.gd" id="1_xxgf6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_215db"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xxgf6"]
+
+[node name="Wall" type="StaticBody3D" unique_id=1536517412 groups=["walls"]]
+script = ExtResource("1_xxgf6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=179400075]
+mesh = SubResource("BoxMesh_215db")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1078298487]
+shape = SubResource("BoxShape3D_xxgf6")

@@ -21,6 +21,7 @@ func update_vision(points:Array[Vector2]):
 	while has_holes(no_holes):
 		no_holes = fix_holes(no_holes)
 	
+	var count = 0
 	for shape in no_holes:
 		var is_hole = Geometry2D.is_polygon_clockwise(shape)
 		var poly = Polygon2D.new()
@@ -32,7 +33,7 @@ func update_vision(points:Array[Vector2]):
 		else:
 			poly.color = Color.BLACK
 			unseen_display.add_child(poly)
-	
+			count+=1
 	unseen_polys = no_holes
 
 func fix_holes(polygons:Array[PackedVector2Array]):
