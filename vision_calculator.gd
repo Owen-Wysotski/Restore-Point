@@ -15,14 +15,15 @@ var target_pos: Array[Vector2]
 var left_edge
 var right_edge
 
-const ANGLE_OFFSET = 0.01
+
+const angle_offset = 0.0005
 
 func _ready() -> void:
 	#this only happens once, so anything that moves needs to sync again
 	for wall in get_tree().get_nodes_in_group("walls"):
 		wall_corners.append(wall.get_footprint_corners())
 
-func _physics_process(_delta: float) -> void:   # 3D raycasts must happen in physics
+func calculate():
 	sync_to_actor()
 	populate_points()
 	raycasts()
@@ -53,10 +54,10 @@ func populate_points():
 			
 			if fposmod(base_angle - left_edge, PI*2) <= fov_angle:
 				points.append([pointpos, base_angle])
-			if fposmod(base_angle - ANGLE_OFFSET - left_edge, PI*2) <= fov_angle:
-				points.append([pointpos, base_angle - ANGLE_OFFSET])
-			if fposmod(base_angle + ANGLE_OFFSET - left_edge, PI*2) <= fov_angle:
-				points.append([pointpos, base_angle + ANGLE_OFFSET])
+			if fposmod(base_angle - angle_offset - left_edge, PI*2) <= fov_angle:
+				points.append([pointpos, base_angle - angle_offset])
+			if fposmod(base_angle + angle_offset - left_edge, PI*2) <= fov_angle:
+				points.append([pointpos, base_angle + angle_offset])
 	
 	points.sort_custom(sort_ascending)
 

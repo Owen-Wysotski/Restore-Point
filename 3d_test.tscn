@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_shape.gd" id="3_o1qma"]
 [ext_resource type="PackedScene" uid="uid://ckb3flpyg57cg" path="res://wall.tscn" id="5_o1qma"]
 [ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://camera_3d.gd" id="6_buu1m"]
+[ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://sub_viewport.gd" id="6_k2n1r"]
+[ext_resource type="Shader" uid="uid://dr8n1y7twobxc" path="res://3d_test.gdshader" id="8_cawg3"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7lhb3"]
 
@@ -20,15 +22,28 @@ size = Vector3(0.26234436, 1, 0.9400482)
 render_priority = 0
 shader = SubResource("Shader_4o3f6")
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_215db"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_cawg3"]
+viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cawg3"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("8_cawg3")
+shader_parameter/subviewport_texture = SubResource("ViewportTexture_cawg3")
+
 [node name="3d test" type="Node3D" unique_id=15049879]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1352100824]
 transform = Transform3D(1, 0, 0, 0, -0.34066072, 0.9401863, 0, -0.9401863, -0.34066072, 0, 2.5663872, 0)
 
-[node name="Player3D" type="CharacterBody3D" parent="." unique_id=1293661694]
+[node name="Player3D" type="CharacterBody3D" parent="." unique_id=1293661694 node_paths=PackedStringArray("vision_calculator", "camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.235657, 0, 0)
 motion_mode = 1
 script = ExtResource("1_7lhb3")
+vision_calculator = NodePath("../CanvasLayer/VisionSystem/VisionCalculator")
+camera = NodePath("../Camera3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Player3D" unique_id=172117491]
 mesh = SubResource("CapsuleMesh_7lhb3")
@@ -40,24 +55,10 @@ mesh = SubResource("BoxMesh_7lhb3")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D" unique_id=2016288724]
 shape = SubResource("CapsuleShape3D_215db")
 
-[node name="Wall" parent="." unique_id=1536517412 instance=ExtResource("5_o1qma")]
-
-[node name="Wall2" parent="." unique_id=1640755466 instance=ExtResource("5_o1qma")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 14.175944, -7.3605075, 0, 0)
-
-[node name="Wall3" parent="." unique_id=1769103345 instance=ExtResource("5_o1qma")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.201739, 6.799874, 0, 0)
-
-[node name="Wall4" parent="." unique_id=1348878638 instance=ExtResource("5_o1qma")]
-transform = Transform3D(-4.371139e-08, 0, -16.421213, 0, 1, 0, 1, 0, -7.17794e-07, -0.19328451, 0, 5)
-
-[node name="Wall5" parent="." unique_id=1234013849 instance=ExtResource("5_o1qma")]
-transform = Transform3D(-4.371139e-08, 0, -16.421213, 0, 1, 0, 1, 0, -7.17794e-07, -0.19328451, 0, -6)
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1294826891 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.003129, 0)
 projection = 1
-size = 10.0
+size = 25.0
 script = ExtResource("6_buu1m")
 player = NodePath("../Player3D")
 
@@ -65,28 +66,77 @@ player = NodePath("../Player3D")
 script = ExtResource("1_o1qma")
 camera = NodePath("../Camera3D")
 
-[node name="VisionWorld" type="Node2D" parent="CanvasLayer" unique_id=391379099]
+[node name="VisionSystem" type="Node2D" parent="CanvasLayer" unique_id=391379099]
 
-[node name="VisionCalculator" type="Node2D" parent="CanvasLayer/VisionWorld" unique_id=1495000953 node_paths=PackedStringArray("actor", "vision_shape")]
+[node name="VisionCalculator" type="Node2D" parent="CanvasLayer/VisionSystem" unique_id=1495000953 node_paths=PackedStringArray("actor", "vision_shape")]
 z_index = -5
 position = Vector2(5, 86)
 script = ExtResource("2_7lhb3")
 actor = NodePath("../../../Player3D")
 eye_height = 0.4
-vision_shape = NodePath("../VisionShape")
-vision_range = 300.0
+vision_shape = NodePath("../../../SubViewportContainer/SubViewport/CanvasLayer/VisionShape")
+vision_range = 50.0
 
-[node name="UnseenArea" type="Polygon2D" parent="CanvasLayer/VisionWorld" unique_id=929109328]
+[node name="UnseenArea" type="Polygon2D" parent="CanvasLayer/VisionSystem" unique_id=929109328]
 clip_children = 1
 material = SubResource("ShaderMaterial_buu1m")
 color = Color(0, 0, 0, 0.49411765)
 polygon = PackedVector2Array(-744, 527, 779, 581, 744, -451, -787, -416)
 
-[node name="VisionShape" type="Polygon2D" parent="CanvasLayer/VisionWorld" unique_id=1014198905 node_paths=PackedStringArray("unseen_area", "unseen_display")]
-color = Color(1, 1, 1, 0.20784314)
-script = ExtResource("3_o1qma")
-unseen_area = NodePath("../UnseenArea")
-unseen_display = NodePath("../Unseen display")
-
-[node name="Unseen display" type="Node2D" parent="CanvasLayer/VisionWorld" unique_id=1351039761]
+[node name="Unseen display" type="Node2D" parent="CanvasLayer/VisionSystem" unique_id=1351039761]
 z_index = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1492066032]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1587604266]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_2d = 3
+screen_space_aa = 1
+size = Vector2i(2, 2)
+render_target_update_mode = 4
+script = ExtResource("6_k2n1r")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="SubViewportContainer/SubViewport" unique_id=416551143 node_paths=PackedStringArray("camera")]
+script = ExtResource("1_o1qma")
+camera = NodePath("../../../Camera3D")
+
+[node name="VisionShape" type="Polygon2D" parent="SubViewportContainer/SubViewport/CanvasLayer" unique_id=1014198905 node_paths=PackedStringArray("unseen_area", "unseen_display")]
+script = ExtResource("3_o1qma")
+unseen_area = NodePath("../../../../CanvasLayer/VisionSystem/UnseenArea")
+unseen_display = NodePath("../../../../CanvasLayer/VisionSystem/Unseen display")
+
+[node name="Wall2" parent="." unique_id=76462331 instance=ExtResource("5_o1qma")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6529536, 0, 0)
+
+[node name="CollisionPolygon3D" parent="Wall2" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-0.5178623, -0.7853164, -0.16620588, -7.0824194, 16.3302, -7.243938, 16.777784, -5.435942, 1.7150619, -5.2790265, 1.5011926, 6.0395083, 18.951231, 6.0480056, 20.085241, -11.943146, 21.833359, -16.931795, 21.455965, 7.7740455, -1.9201832, 8.194206)
+
+[node name="Wall4" parent="." unique_id=188908851 instance=ExtResource("5_o1qma")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2573323, 0, 0)
+
+[node name="CollisionPolygon3D" parent="Wall4" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-14.85203, -13.355494, -9.56251, -13.182425, -8.182945, -11.464394, -6.987148, -11.411091, 19.12343, -11.885481, 18.72695, -10.446467, -4.9231505, -10.191956, -5.0236135, -6.4884386, -5.5984387, -2.5420902, -20.277576, -2.941367, -19.733847, 5.621707, -6.3574185, 5.498868, -6.387344, 12.048628, 26.266123, 11.540838, 26.646751, 16.255692, -23.652662, 16.295597, -22.425528, -15.619553)
+
+[node name="Wall3" parent="." unique_id=473938221 instance=ExtResource("5_o1qma")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6806245, 0, -3.6555939)
+
+[node name="CollisionPolygon3D" parent="Wall3" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(5.324146, 0.7058516, 10.177216, 3.5009809, 8.444158, 3.3490503, 8.844751, 4.2580895, 6.8597302, 4.117528, 5.7870374, 4.834146, 6.112369, 3.1657515, 4.816018, 3.9791892, 4.377243, 2.4487739, 2.614143, 1.8717635, 5.1118164, 1.7099588)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1418044226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5811746, 0, -4.0119925)
+mesh = SubResource("CapsuleMesh_215db")
+surface_material_override/0 = SubResource("ShaderMaterial_cawg3")
+
+[editable path="Wall2"]
+[editable path="Wall4"]
+[editable path="Wall3"]

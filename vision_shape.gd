@@ -3,6 +3,7 @@ extends Polygon2D
 @export var unseen_area : Polygon2D
 var unseen_polys : Array[PackedVector2Array]
 @export var unseen_display : Node2D
+
 func update_vision(points:Array[Vector2]):
 	polygon = points
 	for child in unseen_display.get_children():
