@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://ckb3flpyg57cg" path="res://wall.tscn" id="5_o1qma"]
 [ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://camera_3d.gd" id="6_buu1m"]
 [ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://sub_viewport.gd" id="6_k2n1r"]
-[ext_resource type="Shader" uid="uid://dr8n1y7twobxc" path="res://3d_test.gdshader" id="8_cawg3"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7lhb3"]
 
@@ -24,14 +23,72 @@ shader = SubResource("Shader_4o3f6")
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_215db"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_cawg3"]
-viewport_path = NodePath("SubViewportContainer/SubViewport")
+[sub_resource type="Shader" id="Shader_ktnak"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert_wrap, specular_schlick_ggx;
+
+uniform sampler2D subviewport_texture : hint_default_white;
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+	vec4 tex_color = texture(subviewport_texture, SCREEN_UV);
+    ALPHA = tex_color.a;
+}
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ktnak"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cawg3"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("8_cawg3")
-shader_parameter/subviewport_texture = SubResource("ViewportTexture_cawg3")
+shader = SubResource("Shader_ktnak")
+shader_parameter/subviewport_texture = SubResource("ViewportTexture_ktnak")
+shader_parameter/albedo = Color(1, 0.38039216, 0.38039216, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [node name="3d test" type="Node3D" unique_id=15049879]
 
@@ -40,6 +97,9 @@ transform = Transform3D(1, 0, 0, 0, -0.34066072, 0.9401863, 0, -0.9401863, -0.34
 
 [node name="Player3D" type="CharacterBody3D" parent="." unique_id=1293661694 node_paths=PackedStringArray("vision_calculator", "camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.235657, 0, 0)
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_z = true
 motion_mode = 1
 script = ExtResource("1_7lhb3")
 vision_calculator = NodePath("../CanvasLayer/VisionSystem/VisionCalculator")
@@ -68,13 +128,13 @@ camera = NodePath("../Camera3D")
 
 [node name="VisionSystem" type="Node2D" parent="CanvasLayer" unique_id=391379099]
 
-[node name="VisionCalculator" type="Node2D" parent="CanvasLayer/VisionSystem" unique_id=1495000953 node_paths=PackedStringArray("actor", "vision_shape")]
+[node name="VisionCalculator" type="Node2D" parent="CanvasLayer/VisionSystem" unique_id=1495000953 node_paths=PackedStringArray("actor", "vision_shapes")]
 z_index = -5
 position = Vector2(5, 86)
 script = ExtResource("2_7lhb3")
 actor = NodePath("../../../Player3D")
 eye_height = 0.4
-vision_shape = NodePath("../../../SubViewportContainer/SubViewport/CanvasLayer/VisionShape")
+vision_shapes = [NodePath("../VisionShape"), NodePath("../../../SubViewport/CanvasLayer/VisionShapeTex")]
 vision_range = 50.0
 
 [node name="UnseenArea" type="Polygon2D" parent="CanvasLayer/VisionSystem" unique_id=929109328]
@@ -86,16 +146,14 @@ polygon = PackedVector2Array(-744, 527, 779, 581, 744, -451, -787, -416)
 [node name="Unseen display" type="Node2D" parent="CanvasLayer/VisionSystem" unique_id=1351039761]
 z_index = 1
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1492066032]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VisionShape" type="Polygon2D" parent="CanvasLayer/VisionSystem" unique_id=919428204 node_paths=PackedStringArray("unseen_area", "unseen_display")]
+color = Color(1, 1, 1, 0.16078432)
+script = ExtResource("3_o1qma")
+unseen_area = NodePath("../UnseenArea")
+unseen_display = NodePath("../Unseen display")
+calculating = true
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1587604266]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1587604266]
 disable_3d = true
 transparent_bg = true
 handle_input_locally = false
@@ -105,14 +163,23 @@ size = Vector2i(2, 2)
 render_target_update_mode = 4
 script = ExtResource("6_k2n1r")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="SubViewportContainer/SubViewport" unique_id=416551143 node_paths=PackedStringArray("camera")]
+[node name="CanvasLayer" type="CanvasLayer" parent="SubViewport" unique_id=416551143 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_o1qma")
-camera = NodePath("../../../Camera3D")
+camera = NodePath("../../Camera3D")
 
-[node name="VisionShape" type="Polygon2D" parent="SubViewportContainer/SubViewport/CanvasLayer" unique_id=1014198905 node_paths=PackedStringArray("unseen_area", "unseen_display")]
+[node name="VisionShapeTex" type="Polygon2D" parent="SubViewport/CanvasLayer" unique_id=1014198905 node_paths=PackedStringArray("unseen_area", "unseen_display")]
 script = ExtResource("3_o1qma")
-unseen_area = NodePath("../../../../CanvasLayer/VisionSystem/UnseenArea")
-unseen_display = NodePath("../../../../CanvasLayer/VisionSystem/Unseen display")
+unseen_area = NodePath("../../../CanvasLayer/VisionSystem/UnseenArea")
+unseen_display = NodePath("../../../CanvasLayer/VisionSystem/Unseen display")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1492066032]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Wall2" parent="." unique_id=76462331 instance=ExtResource("5_o1qma")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6529536, 0, 0)

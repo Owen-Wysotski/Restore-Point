@@ -3,7 +3,7 @@ extends Node2D
 @export var actor: Node3D
 @export var eye_height := 1.5
 @export_flags_3d_physics var vision_mask := 1
-@export var vision_shape: Polygon2D
+@export var vision_shapes: Array[Polygon2D]
 @export var debug := false
 
 @export var fov_angle: float = 2*PI/3
@@ -108,12 +108,13 @@ func draw_shape():
 		if !new_targets.has(target):
 			new_targets.append(Vector2(x,y))
 	
-	vision_shape.update_vision(new_targets)
+	for vision_shape in vision_shapes:
+		vision_shape.update_vision(new_targets)
 
 func _draw():
 	if debug:
 		var last_point = target_pos[0]
 		for point in target_pos:
-			draw_circle(point,3,Color.HOT_PINK,true)
+			draw_circle(point,0.1,Color.HOT_PINK,true)
 			draw_line(last_point,point,Color.BLUE)
 			last_point = point
