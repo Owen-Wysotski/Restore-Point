@@ -15,12 +15,6 @@ size = Vector3(0.26234436, 1, 0.9400482)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_215db"]
 
-[sub_resource type="Shader" id="Shader_4o3f6"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_buu1m"]
-render_priority = 0
-shader = SubResource("Shader_4o3f6")
-
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_215db"]
 
 [sub_resource type="Shader" id="Shader_ktnak"]
@@ -121,6 +115,9 @@ projection = 1
 size = 25.0
 script = ExtResource("6_buu1m")
 player = NodePath("../Player3D")
+min_default_distance = 4.0
+max_default_distance = 8.0
+max_aim_distance = 14.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1550161280 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_o1qma")
@@ -139,7 +136,6 @@ vision_range = 50.0
 
 [node name="UnseenArea" type="Polygon2D" parent="CanvasLayer/VisionSystem" unique_id=929109328]
 clip_children = 1
-material = SubResource("ShaderMaterial_buu1m")
 color = Color(0, 0, 0, 0.49411765)
 polygon = PackedVector2Array(-32, 19, 22, 19, 22, -18, -32, -18)
 
@@ -152,7 +148,6 @@ script = ExtResource("3_o1qma")
 unseen_area = NodePath("../UnseenArea")
 unseen_display = NodePath("../Unseen display")
 calculating = true
-debug = true
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1587604266]
 disable_3d = true

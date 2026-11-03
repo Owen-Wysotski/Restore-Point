@@ -74,11 +74,12 @@ func calculate_unseen_shape(points):
 	unseen_polys = collinear_removed
 	
 	#Debugging script that prints total point count
-	var point_count = 0
-	for poly in no_holes:
-		for point in poly:
-			point_count+=1
-	print(point_count)
+	if debug:
+		var point_count = 0
+		for poly in no_holes:
+			for point in poly:
+				point_count+=1
+		print(point_count)
 	
 	#Draws over edges and points if enabled (except for one line on each polygon)
 	if debug:
