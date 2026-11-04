@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bgydye3idg36m"]
+
+[ext_resource type="PackedScene" uid="uid://cvqq4nvvjrbte" path="res://scenes/barstool.glb" id="1_mhfwn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mhfwn"]
+size = Vector3(2, 4.25, 2)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=1872703002]
+
+[node name="barstool" parent="." unique_id=566414041 instance=ExtResource("1_mhfwn")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=863635153]
+shape = SubResource("BoxShape3D_mhfwn")

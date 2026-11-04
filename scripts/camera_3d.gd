@@ -12,6 +12,7 @@ var min_offset_distance : float
 var max_offset_distance : float
 @export var max_default_distance : float
 @export var max_aim_distance : float
+
 func sync_camera():
 	if player:
 		global_position.x = player.global_position.x

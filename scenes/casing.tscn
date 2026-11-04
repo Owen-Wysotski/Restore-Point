@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bqi1g7vqdyqw0"]
+
+[ext_resource type="Script" uid="uid://coetk32r80iwr" path="res://scripts/casing.gd" id="1_5rmea"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_smrtp"]
+size = Vector3(1, 2.0078125, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5buv"]
+albedo_color = Color(0.85, 0.6715001, 0.08500002, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_215db"]
+material = SubResource("StandardMaterial3D_j5buv")
+radial_segments = 8
+rings = 0
+
+[node name="Casing" type="RigidBody3D" unique_id=2032026236]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_5rmea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1090424151]
+transform = Transform3D(1, 0, 0, 0, 0.99999976, -2.9802322e-08, 0, 2.9802322e-08, 0.99999976, 0, 0.008056641, 0)
+shape = SubResource("BoxShape3D_smrtp")
+
+[node name="RigidBody3D" type="MeshInstance3D" parent="." unique_id=90456551]
+mesh = SubResource("CylinderMesh_215db")
