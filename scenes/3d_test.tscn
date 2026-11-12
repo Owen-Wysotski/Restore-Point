@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bqi1g7vqdyqw0" path="res://scenes/casing.tscn" id="3_si3gf"]
 [ext_resource type="Script" uid="uid://d2wwoybt1e6o7" path="res://scenes/gun_manager.gd" id="4_4x3p8"]
 [ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://scripts/camera_3d.gd" id="4_ut6l8"]
+[ext_resource type="PackedScene" uid="uid://bjl31d7h8311" path="res://scenes/sparks.tscn" id="5_f20b2"]
 [ext_resource type="AudioStream" uid="uid://thexmqrawh8d" path="res://audio/gunshot.wav" id="5_si3gf"]
 [ext_resource type="Script" uid="uid://c5d5uxoe7ydxn" path="res://scripts/crosshairs.gd" id="5_wbflw"]
 [ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="6_rigcy"]
@@ -164,10 +165,14 @@ script = ExtResource("2_4x3p8")
 casing = ExtResource("3_si3gf")
 player = NodePath("..")
 
-[node name="GunManager" type="Node3D" parent="Player3D" unique_id=228402854 node_paths=PackedStringArray("casings", "audio")]
+[node name="GunManager" type="Node3D" parent="Player3D" unique_id=228402854 node_paths=PackedStringArray("casings", "audio", "actor")]
 script = ExtResource("4_4x3p8")
 casings = NodePath("../CasingSpawner")
 audio = NodePath("AudioStreamPlayer")
+actor = NodePath("..")
+collision_mask = 12
+hit_particles = ExtResource("5_f20b2")
+max_range = 100.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer3D" parent="Player3D/GunManager" unique_id=1658555358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1540, 0)
@@ -188,7 +193,6 @@ max_aim_distance = 30.0
 layer = 2
 
 [node name="Crosshairs" type="Sprite2D" parent="UILayer" unique_id=1640048456 node_paths=PackedStringArray("player")]
-visible = false
 scale = Vector2(0.1, 0.1)
 texture = SubResource("GradientTexture2D_j5buv")
 script = ExtResource("5_wbflw")

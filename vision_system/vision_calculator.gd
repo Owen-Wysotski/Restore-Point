@@ -84,8 +84,8 @@ func raycasts():
 		
 		var result := space.intersect_ray(query)
 		
-		var end3 : Vector3 = result.position if result else query.to
-		target_pos.append(to_local(Vector2(end3.x, end3.z)))
+		var end : Vector3 = result.position if result else query.to
+		target_pos.append(to_local(Vector2(end.x, end.z)))
 		
 	target_pos.append(Vector2.ZERO)
 

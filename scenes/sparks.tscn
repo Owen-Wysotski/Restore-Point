@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bjl31d7h8311"]
+
+[ext_resource type="Script" uid="uid://cfar3bermefx7" path="res://scenes/sparks.gd" id="1_xxqkp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xxqkp"]
+albedo_color = Color(0.98104686, 0.8240069, 7.70092e-07, 1)
+emission_enabled = true
+emission = Color(0.99999994, 0.8352287, 0.4045456, 1)
+emission_energy_multiplier = 3.26
+
+[sub_resource type="SphereMesh" id="SphereMesh_b7w7n"]
+
+[sub_resource type="Curve" id="Curve_b7w7n"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7133957, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="sparks" type="CPUParticles3D" unique_id=303841098]
+material_override = SubResource("StandardMaterial3D_xxqkp")
+emitting = false
+amount = 10
+lifetime = 2.0
+one_shot = true
+speed_scale = 3.0
+explosiveness = 0.8
+mesh = SubResource("SphereMesh_b7w7n")
+spread = 180.0
+initial_velocity_max = 0.5
+scale_amount_min = 0.02
+scale_amount_max = 0.02
+scale_amount_curve = SubResource("Curve_b7w7n")
+script = ExtResource("1_xxqkp")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

@@ -37,12 +37,12 @@ func look_at_mouse() -> void:
 	var ray_dir := Vector3.DOWN
 	
 	var plane := Plane(Vector3.UP, global_position.y)
-	var hit = plane.intersects_ray(ray_origin + camera.global_position-global_position, ray_dir)
+	var result = plane.intersects_ray(ray_origin + camera.global_position-global_position, ray_dir)
 	
-	if hit == null:
+	if result == null:
 		return
 	
-	var target: Vector3 = hit
+	var target: Vector3 = result
 	look_at(target, Vector3.UP)
 	distance_to_target = global_position-target 
 

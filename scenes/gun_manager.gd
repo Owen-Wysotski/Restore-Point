@@ -2,18 +2,35 @@ extends Node3D
 
 @export var casings : Node3D
 @export var audio : AudioStreamPlayer3D
+@export var actor : Node3D
+@export_flags_3d_physics var collision_mask := 1
+@export var hit_particles: PackedScene
+@export var max_range : float
+@export var debug = false
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		casings.spawn_casing()
 		audio.pitch_scale = randf_range(0.95,1.05)
 		audio.play()
+		shoot()
 
-#func shoot(start:Vector3, end):
-	#var query := PhysicsRayQueryParameters3D.new()
-	#query.from = start
-	#query.collision_mask = vision_mask
-	#points = PackedVector2Array([start,get_global_mouse_position()])
-	#
-	#var dir3 := start - Vector3(get_global_mouse_position().x,0,get_global_mouse_position().y)
-	#query.to = dir3
+func shoot():
+	var space := actor.get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.new()
+	query.from = actor.global_position
+	query.collision_mask = collision_mask
+	
+	var dir3 := -actor.transform.basis.z 
+	query.to = actor.global_position + dir3 * max_range
+	
+	var result := space.intersect_ray(query)
+	
+	if result.is_empty():
+		print("miss")
+		return
+	print("hit")
+	var particles = hit_particles.instantiate()
+	get_tree().root.add_child(particles)
+	particles.position = result.position
+	particles.emitting = true
