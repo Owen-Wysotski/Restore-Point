@@ -54,6 +54,7 @@ func update_locomotion(velocity: Vector3, delta: float) -> void:
 	var current_position := Vector2(animation_tree.get("parameters/blend_position"))
 	var smoothing := 10.0
 	var weight := 1.0 - exp(-smoothing * delta)
+	animation_tree.set("parameters/TimeScale/scale", 3.0) 
 	animation_tree.set("parameters/blend_position", current_position.lerp(blend_position, weight))
 
 func _physics_process(delta: float) -> void:

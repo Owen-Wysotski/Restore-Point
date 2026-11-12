@@ -1,0 +1,356 @@
+[gd_scene format=3 uid="uid://bwnjfrhosxr0q"]
+
+[ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://scripts/camera_3d.gd" id="1_ugw6b"]
+[ext_resource type="Script" uid="uid://c5d5uxoe7ydxn" path="res://scripts/crosshairs.gd" id="2_32x6h"]
+[ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scripts/speed_display.gd" id="3_o7ydm"]
+[ext_resource type="Script" uid="uid://c2ytqdolmya22" path="res://scenes/enemies.gd" id="4_f1ull"]
+[ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="5_qitcu"]
+[ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_system/vision_calculator.gd" id="6_u7rf6"]
+[ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_system/vision_shape.gd" id="7_t35j4"]
+[ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://scripts/sub_viewport.gd" id="8_ep7ee"]
+[ext_resource type="PackedScene" uid="uid://ckb3flpyg57cg" path="res://scenes/wall.tscn" id="9_vjdqa"]
+[ext_resource type="Texture2D" uid="uid://isw3v7sgjnel" path="res://grate_albedo.png" id="10_jdswy"]
+[ext_resource type="PackedScene" uid="uid://bukbnsmorqgao" path="res://scenes/player.tscn" id="11_1l7ha"]
+[ext_resource type="Script" uid="uid://c23cp84m5bbbm" path="res://scenes/enemy_manager.gd" id="12_w6y8o"]
+[ext_resource type="PackedScene" uid="uid://dasyu6groaco7" path="res://scenes/enemy.tscn" id="13_m6s3k"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wbflw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_rigcy"]
+sky_material = SubResource("ProceduralSkyMaterial_wbflw")
+
+[sub_resource type="Environment" id="Environment_f20b2"]
+background_mode = 2
+sky = SubResource("Sky_rigcy")
+glow_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_k2n1r"]
+offsets = PackedFloat32Array(0.4948097, 0.52595156)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_j5buv"]
+gradient = SubResource("Gradient_k2n1r")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_215db"]
+size = Vector3(56.61197, 1, 39.90753)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rigcy"]
+height = 2.9541016
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5buv"]
+transparency = 1
+albedo_texture = ExtResource("10_jdswy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f20b2"]
+emission_enabled = true
+emission = Color(0, 0.23333359, 1, 1)
+emission_energy_multiplier = 6.02
+
+[sub_resource type="Shader" id="Shader_ktnak"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D subviewport_texture : hint_default_white;
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+	vec4 tex_color = texture(subviewport_texture, SCREEN_UV);
+    ALPHA = tex_color.a;
+}
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_otqxs"]
+viewport_path = NodePath("MaskShaderTex")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cawg3"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_ktnak")
+shader_parameter/subviewport_texture = SubResource("ViewportTexture_otqxs")
+shader_parameter/albedo = Color(1, 0.38039216, 0.38039216, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kje1a"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_ktnak")
+shader_parameter/subviewport_texture = SubResource("ViewportTexture_otqxs")
+shader_parameter/albedo = Color(0.39, 0.39, 0.39, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="3d test" type="Node3D" unique_id=15049879]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1052160327]
+environment = SubResource("Environment_f20b2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1352100824]
+transform = Transform3D(1, 0, 0, 0, -0.34066072, 0.9401863, 0, -0.9401863, -0.34066072, 0, 2.5663872, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1294826891 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1550.3138, 0)
+projection = 1
+size = 25.0
+script = ExtResource("1_ugw6b")
+player = NodePath("../Player")
+aim_offset = 10.0
+max_default_distance = 15.0
+max_aim_distance = 30.0
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=948491176]
+layer = 2
+
+[node name="Crosshairs" type="Sprite2D" parent="UILayer" unique_id=1640048456 node_paths=PackedStringArray("player")]
+visible = false
+scale = Vector2(0.1, 0.1)
+texture = SubResource("GradientTexture2D_j5buv")
+script = ExtResource("2_32x6h")
+player = NodePath("../../Player")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UILayer" unique_id=1969874316]
+offset_right = 233.0
+offset_bottom = 127.0
+text = "Move: WASD
+Aim: Mouse
+Aim far: Right Click
+Shoot: Left Click
+Change Speed: Scroll Wheel"
+
+[node name="SpeedIndicator" type="HBoxContainer" parent="UILayer" unique_id=659519723 node_paths=PackedStringArray("rects")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_right = 139.0
+grow_vertical = 0
+theme_override_constants/separation = 5
+script = ExtResource("3_o7ydm")
+rects = [NodePath("1"), NodePath("2"), NodePath("3"), NodePath("4")]
+full_color = Color(0.99912363, 0.76422805, 0.44495198, 1)
+empty_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+
+[node name="1" type="ColorRect" parent="UILayer/SpeedIndicator" unique_id=487852768]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="2" type="ColorRect" parent="UILayer/SpeedIndicator" unique_id=689696604]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="3" type="ColorRect" parent="UILayer/SpeedIndicator" unique_id=1027736292]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="4" type="ColorRect" parent="UILayer/SpeedIndicator" unique_id=1180553796]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="enemies" type="RichTextLabel" parent="UILayer" unique_id=1961154650]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -168.0
+offset_bottom = 40.0
+grow_horizontal = 0
+text = "Enemies Alive:"
+script = ExtResource("4_f1ull")
+
+[node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=1550161280 node_paths=PackedStringArray("camera")]
+script = ExtResource("5_qitcu")
+camera = NodePath("../Camera3D")
+
+[node name="VisionSystem" type="Node2D" parent="WorldSpaceLayer" unique_id=391379099]
+
+[node name="VisionCalculator" type="Node2D" parent="WorldSpaceLayer/VisionSystem" unique_id=1495000953 node_paths=PackedStringArray("actor", "vision_shapes")]
+z_index = -5
+position = Vector2(5, 86)
+script = ExtResource("6_u7rf6")
+actor = NodePath("../../../Player")
+vision_mask = 4
+vision_shapes = [NodePath("../VisionShape"), NodePath("../../../MaskShaderTex/CanvasLayer/VisionShapeTex")]
+vision_range = 50.0
+
+[node name="UnseenArea" type="Polygon2D" parent="WorldSpaceLayer/VisionSystem" unique_id=929109328]
+clip_children = 1
+color = Color(0, 0, 0, 0.49411765)
+polygon = PackedVector2Array(-32, 19, 22, 19, 22, -18, -32, -18)
+
+[node name="Unseen display" type="Node2D" parent="WorldSpaceLayer/VisionSystem" unique_id=1351039761]
+z_index = 1
+
+[node name="VisionShape" type="Polygon2D" parent="WorldSpaceLayer/VisionSystem" unique_id=919428204 node_paths=PackedStringArray("unseen_area", "unseen_display")]
+color = Color(1, 1, 1, 0.16078432)
+script = ExtResource("7_t35j4")
+unseen_area = NodePath("../UnseenArea")
+unseen_display = NodePath("../Unseen display")
+calculating = true
+
+[node name="MaskShaderTex" type="SubViewport" parent="." unique_id=1587604266]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_2d = 3
+screen_space_aa = 1
+size = Vector2i(2, 2)
+render_target_update_mode = 4
+script = ExtResource("8_ep7ee")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="MaskShaderTex" unique_id=416551143 node_paths=PackedStringArray("camera")]
+script = ExtResource("5_qitcu")
+camera = NodePath("../../Camera3D")
+
+[node name="VisionShapeTex" type="Polygon2D" parent="MaskShaderTex/CanvasLayer" unique_id=1014198905 node_paths=PackedStringArray("unseen_area", "unseen_display")]
+script = ExtResource("7_t35j4")
+unseen_area = NodePath("../../../WorldSpaceLayer/VisionSystem/UnseenArea")
+unseen_display = NodePath("../../../WorldSpaceLayer/VisionSystem/Unseen display")
+
+[node name="Wall" parent="." unique_id=1536517412 instance=ExtResource("9_vjdqa")]
+
+[node name="CollisionPolygon3D" parent="Wall" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-2, 1, -2, 1.5, -4, 1.5, -4, -4, 6, -4, 6, 1.5, -1, 1.5, -1, 1, 5.5, 1, 5.5, -3.5, -3.5, -3.5, -3.5, 1)
+metadata/_edit_group_ = true
+
+[node name="Wall2" parent="." unique_id=1928697786 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="CollisionPolygon3D" parent="Wall2" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-2, 1, -2, 1.5, -4, 1.5, -4, -4, 6, -4, 6, 1.5, -1, 1.5, -1, 1, 5.5, 1, 5.5, -3.5, -3.5, -3.5, -3.5, 1)
+metadata/_edit_group_ = true
+
+[node name="Wall3" parent="." unique_id=228279511 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="Wall3" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-4, -4, -4, 1.5, -2, 1.5, -2, 1, -3.5, 1, -3.5, -4)
+metadata/_edit_group_ = true
+
+[node name="Wall4" parent="." unique_id=401070972 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="Wall4" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-1, 1.5, -1, 1, 2, 1, 2, -3, 2.5, -3, 2.5, 1.5)
+metadata/_edit_group_ = true
+
+[node name="Wall5" parent="." unique_id=1163999794 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="Wall5" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(2.5, -1.5, 11, -1.5, 11, -1, 2.5, -1)
+metadata/_edit_group_ = true
+
+[node name="Wall6" parent="." unique_id=1273801924 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="Wall6" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(7, 4.5, 7, -1, 7.5, -1, 7.5, 4, 14, 4, 14, -1, 12.5, -1, 12.5, -1.5, 14.5, -1.5, 14.5, -4, 15, -4, 15, 4.5)
+metadata/_edit_group_ = true
+
+[node name="Wall7" parent="." unique_id=349814843 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="Wall7" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-4.012138, 4.494314, 7, 4.5, 7, 4, -3.5, 4, -3.5, 1.5, -4, 1.5)
+metadata/_edit_group_ = true
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=601657114]
+collision_layer = 11
+collision_mask = 11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1400773792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.142, 0, -0.417)
+shape = SubResource("BoxShape3D_215db")
+
+[node name="tube_light" type="MeshInstance3D" parent="." unique_id=310103492]
+transform = Transform3D(1.1470961e-10, 0.00262425, 0.69999504, 0.7, -3.059797e-08, 0, 3.0597754e-08, 0.69999504, -0.00262425, -3.5424361, 1.6295025, -1.3632653)
+mesh = SubResource("CapsuleMesh_rigcy")
+surface_material_override/0 = SubResource("StandardMaterial3D_j5buv")
+
+[node name="tube_light2" type="MeshInstance3D" parent="tube_light" unique_id=820849234]
+transform = Transform3D(0.8, 0, 0, 0, 0.93099463, 0, 0, 0, 0.8, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_rigcy")
+surface_material_override/0 = SubResource("StandardMaterial3D_f20b2")
+
+[node name="Player" parent="." unique_id=1954978721 node_paths=PackedStringArray("vision_calculator", "camera") instance=ExtResource("11_1l7ha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6625588, 0)
+vision_calculator = NodePath("../WorldSpaceLayer/VisionSystem/VisionCalculator")
+camera = NodePath("../Camera3D")
+
+[node name="enemy_manager" type="Node3D" parent="." unique_id=975667592]
+script = ExtResource("12_w6y8o")
+material = SubResource("ShaderMaterial_cawg3")
+material2 = SubResource("ShaderMaterial_kje1a")
+
+[node name="Enemy2" parent="enemy_manager" unique_id=1431957257 instance=ExtResource("13_m6s3k")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 14.883429, 1.3250833, 0.5)
+
+[node name="Enemy3" parent="enemy_manager" unique_id=650186992 instance=ExtResource("13_m6s3k")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 8.047779, 1.3250833, 5)
+
+[node name="Enemy4" parent="enemy_manager" unique_id=1952885624 instance=ExtResource("13_m6s3k")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.0442295, 1.3250833, 5.073044)
+
+[node name="Enemy5" parent="enemy_manager" unique_id=1762751156 instance=ExtResource("13_m6s3k")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.0259686, 1.3250833, 3.447802)
+
+[editable path="Wall"]
+[editable path="Wall2"]
+[editable path="Wall3"]
+[editable path="Wall4"]
+[editable path="Wall5"]
+[editable path="Wall6"]
+[editable path="Wall7"]
