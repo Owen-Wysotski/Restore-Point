@@ -69,7 +69,7 @@ func raycasts():
 	target_pos.append(Vector2.ZERO)
 	
 	var space := actor.get_world_3d().direct_space_state
-	var origin := actor.global_position
+	var origin := actor.global_position + Vector3(0,1,0)
 	
 	var query := PhysicsRayQueryParameters3D.new()
 	query.from = origin

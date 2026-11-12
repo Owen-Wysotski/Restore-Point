@@ -3,7 +3,7 @@ extends Sprite2D
 
 @export var player : CharacterBody3D
 
-func _process(delta):
+func _process(_delta):
 	global_position = get_global_mouse_position()
 	#queue_redraw()
 

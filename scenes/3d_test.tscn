@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bwtk60p4ygrr1" path="res://scripts/player_3d.gd" id="1_s757q"]
 [ext_resource type="Script" uid="uid://58xxdx16cfes" path="res://scripts/casing_spawner.gd" id="2_4x3p8"]
 [ext_resource type="PackedScene" uid="uid://bqi1g7vqdyqw0" path="res://scenes/casing.tscn" id="3_si3gf"]
-[ext_resource type="Script" uid="uid://d2wwoybt1e6o7" path="res://scenes/gun_manager.gd" id="4_4x3p8"]
+[ext_resource type="Script" uid="uid://d2wwoybt1e6o7" path="res://scripts/gun_manager.gd" id="4_4x3p8"]
 [ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://scripts/camera_3d.gd" id="4_ut6l8"]
 [ext_resource type="PackedScene" uid="uid://bjl31d7h8311" path="res://scenes/sparks.tscn" id="5_f20b2"]
 [ext_resource type="AudioStream" uid="uid://thexmqrawh8d" path="res://audio/gunshot.wav" id="5_si3gf"]
@@ -11,11 +11,12 @@
 [ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="6_rigcy"]
 [ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_system/vision_calculator.gd" id="7_f20b2"]
 [ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_system/vision_shape.gd" id="8_51r06"]
-[ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scenes/speed_display.gd" id="8_rigcy"]
+[ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scripts/speed_display.gd" id="8_rigcy"]
 [ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://scripts/sub_viewport.gd" id="9_nydcv"]
 [ext_resource type="PackedScene" uid="uid://ckb3flpyg57cg" path="res://scenes/wall.tscn" id="10_oijj2"]
 [ext_resource type="PackedScene" uid="uid://bgydye3idg36m" path="res://scenes/barstool.tscn" id="13_ut6l8"]
 [ext_resource type="Texture2D" uid="uid://isw3v7sgjnel" path="res://grate_albedo.png" id="14_wbflw"]
+[ext_resource type="PackedScene" uid="uid://dasyu6groaco7" path="res://scenes/enemy.tscn" id="16_51r06"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wbflw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -47,77 +48,6 @@ fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_215db"]
 size = Vector3(56.61197, 1, 39.90753)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_215db"]
-
-[sub_resource type="Shader" id="Shader_ktnak"]
-code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
-
-shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
-
-uniform sampler2D subviewport_texture : hint_default_white;
-uniform vec4 albedo : source_color;
-uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
-uniform ivec2 albedo_texture_size;
-uniform float point_size : hint_range(0.1, 128.0, 0.1);
-
-uniform float roughness : hint_range(0.0, 1.0);
-uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
-uniform vec4 metallic_texture_channel;
-uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
-
-uniform float specular : hint_range(0.0, 1.0, 0.01);
-uniform float metallic : hint_range(0.0, 1.0, 0.01);
-
-uniform vec3 uv1_scale;
-uniform vec3 uv1_offset;
-uniform vec3 uv2_scale;
-uniform vec3 uv2_offset;
-
-void vertex() {
-	UV = UV * uv1_scale.xy + uv1_offset.xy;
-}
-
-void fragment() {
-	vec2 base_uv = UV;
-
-	vec4 albedo_tex = texture(texture_albedo, base_uv);
-	ALBEDO = albedo.rgb * albedo_tex.rgb;
-
-	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
-	METALLIC = metallic_tex * metallic;
-	SPECULAR = specular;
-
-	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
-	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
-	ROUGHNESS = roughness_tex * roughness;
-	vec4 tex_color = texture(subviewport_texture, SCREEN_UV);
-    ALPHA = tex_color.a;
-}
-"
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_xxgf6"]
-viewport_path = NodePath("MaskShaderTex")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cawg3"]
-resource_local_to_scene = true
-render_priority = 0
-shader = SubResource("Shader_ktnak")
-shader_parameter/subviewport_texture = SubResource("ViewportTexture_xxgf6")
-shader_parameter/albedo = Color(1, 0.38039216, 0.38039216, 1)
-shader_parameter/albedo_texture_size = Vector2i(0, 0)
-shader_parameter/point_size = 1.0
-shader_parameter/roughness = 1.0
-shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
-shader_parameter/specular = 0.5
-shader_parameter/metallic = 0.0
-shader_parameter/uv1_scale = Vector3(1, 1, 1)
-shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/uv2_scale = Vector3(1, 1, 1)
-shader_parameter/uv2_offset = Vector3(0, 0, 0)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j5buv"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rigcy"]
 height = 2.9541016
@@ -193,6 +123,7 @@ max_aim_distance = 30.0
 layer = 2
 
 [node name="Crosshairs" type="Sprite2D" parent="UILayer" unique_id=1640048456 node_paths=PackedStringArray("player")]
+visible = false
 scale = Vector2(0.1, 0.1)
 texture = SubResource("GradientTexture2D_j5buv")
 script = ExtResource("5_wbflw")
@@ -314,19 +245,11 @@ shape = SubResource("BoxShape3D_215db")
 [node name="RigidBody3D" parent="." unique_id=1872703002 groups=["enemy"] instance=ExtResource("13_ut6l8")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -2.1528928, 0.8849337, 0)
 
-[node name="Enemy" type="CharacterBody3D" parent="." unique_id=1833081290]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.3084028)
-collision_layer = 9
-
-[node name="Enemy" type="MeshInstance3D" parent="Enemy" unique_id=1418044226 groups=["enemy"]]
-mesh = SubResource("CapsuleMesh_215db")
-surface_material_override/0 = SubResource("ShaderMaterial_cawg3")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=1826998209]
-shape = SubResource("CapsuleShape3D_j5buv")
+[node name="Enemy" parent="." unique_id=2094142591 instance=ExtResource("16_51r06")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2434851, 0)
 
 [node name="tube_light" type="MeshInstance3D" parent="." unique_id=310103492]
-transform = Transform3D(1.1470961e-10, 0.00262425, 0.69999504, 0.7, -3.059797e-08, 0, 3.0597754e-08, 0.69999504, -0.00262425, -3.0424361, 1.6295025, -1.3632653)
+transform = Transform3D(1.1470961e-10, 0.00262425, 0.69999504, 0.7, -3.059797e-08, 0, 3.0597754e-08, 0.69999504, -0.00262425, -3.0424361, 2.821229, -1.3632653)
 mesh = SubResource("CapsuleMesh_rigcy")
 surface_material_override/0 = SubResource("StandardMaterial3D_j5buv")
 

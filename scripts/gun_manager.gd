@@ -8,7 +8,7 @@ extends Node3D
 @export var max_range : float
 @export var debug = false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		casings.spawn_casing()
 		audio.pitch_scale = randf_range(0.95,1.05)
@@ -27,10 +27,12 @@ func shoot():
 	var result := space.intersect_ray(query)
 	
 	if result.is_empty():
-		print("miss")
 		return
-	print("hit")
+	
 	var particles = hit_particles.instantiate()
 	get_tree().root.add_child(particles)
 	particles.position = result.position
 	particles.emitting = true
+	
+	if result.collider.is_in_group("enemy"):
+		result.collider.damage(1,result.position,result.normal)

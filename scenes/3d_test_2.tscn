@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://scripts/camera_3d.gd" id="7_40v55"]
 [ext_resource type="Script" uid="uid://c5d5uxoe7ydxn" path="res://scripts/crosshairs.gd" id="8_5sg6h"]
-[ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scenes/speed_display.gd" id="9_3iybf"]
+[ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scripts/speed_display.gd" id="9_3iybf"]
 [ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="10_ali4a"]
 [ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_system/vision_calculator.gd" id="11_5ggrx"]
 [ext_resource type="PackedScene" uid="uid://bukbnsmorqgao" path="res://scenes/player.tscn" id="11_57nfh"]
