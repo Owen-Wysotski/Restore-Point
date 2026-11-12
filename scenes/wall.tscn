@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://8bm6qdaidu5v" path="res://scripts/wall.gd" id="1_wykyb"]
 
 [node name="Wall" type="StaticBody3D" unique_id=1536517412 node_paths=PackedStringArray("collision_polygon") groups=["walls"]]
-collision_layer = 3
+collision_layer = 7
 collision_mask = 3
 script = ExtResource("1_wykyb")
 collision_polygon = NodePath("CollisionPolygon3D")

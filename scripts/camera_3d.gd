@@ -2,7 +2,7 @@ extends Camera3D
 
 @export var player: CharacterBody3D
 var offset_distance = 2.0
-@export var default_offset = 2.0
+@export var default_offset = 0.0
 @export var aim_offset = 8.0
 var current_offset : Vector3 = Vector3.ZERO
 

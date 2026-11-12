@@ -6,6 +6,7 @@
 size = Vector3(2, 4.25, 2)
 
 [node name="RigidBody3D" type="RigidBody3D" unique_id=1872703002]
+collision_layer = 3
 
 [node name="barstool" parent="." unique_id=566414041 instance=ExtResource("1_mhfwn")]
 

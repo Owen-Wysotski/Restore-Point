@@ -1,7 +1,6 @@
 extends Node2D
 
 @export var actor: Node3D
-@export var eye_height := 1.5
 @export_flags_3d_physics var vision_mask := 1
 @export var vision_shapes: Array[Polygon2D]
 @export var debug := false
@@ -70,7 +69,7 @@ func raycasts():
 	target_pos.append(Vector2.ZERO)
 	
 	var space := actor.get_world_3d().direct_space_state
-	var origin := actor.global_position + Vector3.UP * eye_height
+	var origin := actor.global_position
 	
 	var query := PhysicsRayQueryParameters3D.new()
 	query.from = origin
@@ -84,7 +83,8 @@ func raycasts():
 		query.to = origin + dir3 * vision_range
 		
 		var result := space.intersect_ray(query)
-		var end3: Vector3 = result.position if result else query.to
+		
+		var end3 : Vector3 = result.position if result else query.to
 		target_pos.append(to_local(Vector2(end3.x, end3.z)))
 		
 	target_pos.append(Vector2.ZERO)
@@ -101,7 +101,6 @@ func draw_shape():
 	
 	#Merges close proximity points to prevent floating point errors from creating overlapping points that make polygons fail to draw
 	var no_close = merge_close_points(adjusted_targets,0.02)
-	
 	
 	#Removes unneccesary collinear points to reduce number of operations (meaning less failure points) and lag
 	var no_collinear = remove_collinear_points(no_close,0.0005)

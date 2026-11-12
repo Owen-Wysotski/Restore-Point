@@ -12,5 +12,5 @@ func spawn_casing():
 	var angle = Vector3(player_angle.x,0.0,player_angle.y)
 	
 	instance.rotation += player.rotation
-	instance.apply_central_force((Vector3.UP * 100) + (angle * 200))
+	instance.apply_central_force((Vector3.UP *  (randf()* 50.0 + 50.0)) + (angle * (randf()* 150.0 + 100.0)))
 	instance.apply_torque(Vector3(0,randf()*200,0))
