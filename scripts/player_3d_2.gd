@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 var speed_level : int = 2
 @export var speed := 5.0
+@export var turn_speed : float = 10.0
 @export var vision_calculator : Node2D
 @export var camera: Camera3D
 @export var animation_tree: AnimationTree
@@ -26,9 +27,8 @@ func get_input() -> void:
 	speed = speed_level*3
 	
 	velocity = Vector3(input_direction.x, 0.0, input_direction.y) * speed
-	look_at_mouse()
 
-func look_at_mouse() -> void:
+func look_at_mouse(delta) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
@@ -44,7 +44,12 @@ func look_at_mouse() -> void:
 		return
 	
 	var target: Vector3 = result
-	look_at(target, Vector3.UP)
+	var to_target := target - global_position
+	to_target.y = 0.0
+	var diff = -to_target.signed_angle_to(-global_transform.basis.z, Vector3.UP)
+	var angle_change := clampf(diff, -turn_speed * delta, turn_speed * delta)
+	rotation.y += angle_change
+	
 	distance_to_target = global_position-target
 
 func update_locomotion(velocity: Vector3, delta: float) -> void:
@@ -54,11 +59,12 @@ func update_locomotion(velocity: Vector3, delta: float) -> void:
 	var current_position := Vector2(animation_tree.get("parameters/blend_position"))
 	var smoothing := 10.0
 	var weight := 1.0 - exp(-smoothing * delta)
-	animation_tree.set("parameters/TimeScale/scale", 3.0) 
+	animation_tree.set("parameters/TimeScale/scale", 3.0) #Why won't this work??
 	animation_tree.set("parameters/blend_position", current_position.lerp(blend_position, weight))
 
 func _physics_process(delta: float) -> void:
 	get_input()
+	look_at_mouse(delta)
 	move_and_slide()
 	vision_calculator.calculate()
 	camera.sync_camera()

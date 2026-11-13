@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://xqdrb3nx8m5" path="res://scenes/enemy.gd" id="1_7p1mj"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j5buv"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k88sn"]
 resource_name = "Alpha_Body_MAT"
 vertex_color_use_as_albedo = true
@@ -216,17 +214,16 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[node name="Enemy" type="RigidBody3D" unique_id=1431957257 node_paths=PackedStringArray("mesh", "mesh2") groups=["enemy"]]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j5buv"]
+
+[node name="Enemy" type="RigidBody3D" unique_id=579013680 node_paths=PackedStringArray("mesh", "mesh2") groups=["enemy"]]
 collision_layer = 9
+collision_mask = 9
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_7p1mj")
 mesh = NodePath("Skeleton3D/Alpha_Surface")
 mesh2 = NodePath("Skeleton3D/Alpha_Joints")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=250288153]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8415648, 0)
-shape = SubResource("CapsuleShape3D_j5buv")
 
 [node name="Skeleton3D" type="Skeleton3D" parent="." unique_id=1795576063]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -695,3 +692,7 @@ skeleton = NodePath("..")
 mesh = SubResource("ArrayMesh_4ra3w")
 skin = SubResource("Skin_md0e3")
 skeleton = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=250288153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8415648, 0)
+shape = SubResource("CapsuleShape3D_j5buv")

@@ -315,6 +315,15 @@ collision_mask = 11
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.142, 0, -0.417)
 shape = SubResource("BoxShape3D_215db")
 
+[node name="floor2" type="StaticBody3D" parent="." unique_id=1675281433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6157165, 0)
+collision_layer = 11
+collision_mask = 11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor2" unique_id=223235437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.142, 0, -0.417)
+shape = SubResource("BoxShape3D_215db")
+
 [node name="tube_light" type="MeshInstance3D" parent="." unique_id=310103492]
 transform = Transform3D(1.1470961e-10, 0.00262425, 0.69999504, 0.7, -3.059797e-08, 0, 3.0597754e-08, 0.69999504, -0.00262425, -3.5424361, 1.6295025, -1.3632653)
 mesh = SubResource("CapsuleMesh_rigcy")
