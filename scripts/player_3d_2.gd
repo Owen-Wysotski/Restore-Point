@@ -13,6 +13,11 @@ var distance_to_target = Vector3.ZERO
 var mouse_pos_3D : Vector3
 
 @export var default_accuracy := 0.5
+@export var turn_inaccuracy := 10.0
+
+@export var gun_manager : Node3D
+
+
 var accuracy : float = 0.0 #angle in degrees that shots vary from center line (plus or minus)
 
 func _ready() -> void:
@@ -53,10 +58,15 @@ func look_at_mouse(delta) -> void:
 	var to_target := mouse_pos_3D - global_position
 	to_target.y = 0.0
 	var diff = -to_target.signed_angle_to(-global_transform.basis.z, Vector3.UP)
-	var angle_change := clampf(diff, -turn_speed * delta, turn_speed * delta)
-	rotation.y += angle_change
-
+	var angle_change = 0
+	
 	accuracy = deg_to_rad(default_accuracy)
+	if diff > turn_speed* delta or diff < -turn_speed* delta:
+		accuracy += deg_to_rad(turn_inaccuracy)
+	
+	
+	angle_change = clampf(diff, -turn_speed * delta, turn_speed * delta)
+	rotation.y += angle_change
 
 func update_locomotion(velocity: Vector3, delta: float) -> void:
 	var direction := velocity.normalized()
@@ -79,3 +89,4 @@ func aim(delta: float) -> void:
 	look_at_mouse(delta)
 	save_dist()
 	update_locomotion(velocity, delta)
+	gun_manager.update(delta)

@@ -8,7 +8,7 @@ extends Node3D
 @export var max_range : float
 @export var debug = false
 
-func _process(_delta: float) -> void:
+func update(_delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		casings.spawn_casing()
 		audio.pitch_scale = randf_range(0.95,1.05)
