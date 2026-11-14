@@ -8,6 +8,9 @@ var speed_level : int = 2
 @export var camera: Camera3D
 @export var animation_tree: AnimationTree
 var distance_to_target = Vector3.ZERO
+@export var crosshair : Node2D
+
+var mouse_pos_3D : Vector3
 
 @export var default_accuracy := 0.5
 var accuracy : float = 0.0 #angle in degrees that shots vary from center line (plus or minus)
@@ -41,19 +44,18 @@ func look_at_mouse(delta) -> void:
 	var ray_dir := Vector3.DOWN
 	
 	var plane := Plane(Vector3.UP, global_position.y)
-	var result = plane.intersects_ray(ray_origin + camera.global_position-global_position, ray_dir)
+	var result = plane.intersects_ray(ray_origin, ray_dir)
 	
 	if result == null:
 		return
 	
-	var target: Vector3 = result
-	var to_target := target - global_position
+	mouse_pos_3D = result
+	var to_target := mouse_pos_3D - global_position
 	to_target.y = 0.0
 	var diff = -to_target.signed_angle_to(-global_transform.basis.z, Vector3.UP)
 	var angle_change := clampf(diff, -turn_speed * delta, turn_speed * delta)
 	rotation.y += angle_change
-	
-	distance_to_target = global_position-target
+
 	accuracy = deg_to_rad(default_accuracy)
 
 func update_locomotion(velocity: Vector3, delta: float) -> void:
@@ -66,10 +68,14 @@ func update_locomotion(velocity: Vector3, delta: float) -> void:
 	animation_tree.set("parameters/TimeScale/scale", 3.0) #Why won't this work??
 	animation_tree.set("parameters/blend_position", current_position.lerp(blend_position, weight))
 
-func _physics_process(delta: float) -> void:
+func save_dist():
+	distance_to_target = global_position - mouse_pos_3D
+
+func move(delta: float) -> void:
 	get_input()
-	look_at_mouse(delta)
 	move_and_slide()
-	vision_calculator.calculate()
-	camera.sync_camera()
+	
+func aim(delta: float) -> void:
+	look_at_mouse(delta)
+	save_dist()
 	update_locomotion(velocity, delta)

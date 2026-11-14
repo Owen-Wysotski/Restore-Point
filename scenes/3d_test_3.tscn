@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bwnjfrhosxr0q"]
 
+[ext_resource type="Script" uid="uid://rhtrs7dh66nf" path="res://scenes/manager.gd" id="1_32x6h"]
 [ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://scripts/camera_3d.gd" id="1_ugw6b"]
 [ext_resource type="Script" uid="uid://c5d5uxoe7ydxn" path="res://scripts/crosshairs.gd" id="2_32x6h"]
 [ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scripts/speed_display.gd" id="3_o7ydm"]
@@ -88,14 +89,14 @@ void fragment() {
 }
 "
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_otqxs"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_32x6h"]
 viewport_path = NodePath("MaskShaderTex")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cawg3"]
 resource_local_to_scene = true
 render_priority = 0
 shader = SubResource("Shader_ktnak")
-shader_parameter/subviewport_texture = SubResource("ViewportTexture_otqxs")
+shader_parameter/subviewport_texture = SubResource("ViewportTexture_32x6h")
 shader_parameter/albedo = Color(1, 0.38039216, 0.38039216, 1)
 shader_parameter/albedo_texture_size = Vector2i(0, 0)
 shader_parameter/point_size = 1.0
@@ -107,6 +108,9 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_otqxs"]
+viewport_path = NodePath("MaskShaderTex")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kje1a"]
 resource_local_to_scene = true
@@ -125,7 +129,14 @@ shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
-[node name="3d test" type="Node3D" unique_id=15049879]
+[node name="3d test" type="Node3D" unique_id=15049879 node_paths=PackedStringArray("player", "world_canvas", "viewport_canvas", "camera", "vision_calculator", "crosshair")]
+script = ExtResource("1_32x6h")
+player = NodePath("Player")
+world_canvas = NodePath("WorldSpaceLayer")
+viewport_canvas = NodePath("MaskShaderTex/CanvasLayer")
+camera = NodePath("Camera3D")
+vision_calculator = NodePath("WorldSpaceLayer/VisionSystem/VisionCalculator")
+crosshair = NodePath("WorldSpaceLayer/Crosshairs")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1052160327]
 environment = SubResource("Environment_f20b2")
@@ -323,10 +334,11 @@ transform = Transform3D(0.8, 0, 0, 0, 0.93099463, 0, 0, 0, 0.8, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_rigcy")
 surface_material_override/0 = SubResource("StandardMaterial3D_f20b2")
 
-[node name="Player" parent="." unique_id=1954978721 node_paths=PackedStringArray("vision_calculator", "camera") instance=ExtResource("11_1l7ha")]
+[node name="Player" parent="." unique_id=1954978721 node_paths=PackedStringArray("vision_calculator", "camera", "crosshair") instance=ExtResource("11_1l7ha")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6625588, 0)
 vision_calculator = NodePath("../WorldSpaceLayer/VisionSystem/VisionCalculator")
 camera = NodePath("../Camera3D")
+crosshair = NodePath("../WorldSpaceLayer/Crosshairs")
 
 [node name="enemy_manager" type="Node3D" parent="." unique_id=975667592]
 script = ExtResource("12_w6y8o")
