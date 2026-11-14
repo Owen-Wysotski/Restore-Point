@@ -26,15 +26,6 @@ background_mode = 2
 sky = SubResource("Sky_rigcy")
 glow_enabled = true
 
-[sub_resource type="Gradient" id="Gradient_k2n1r"]
-offsets = PackedFloat32Array(0.4948097, 0.52595156)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_j5buv"]
-gradient = SubResource("Gradient_k2n1r")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_215db"]
 size = Vector3(56.61197, 1, 39.90753)
 
@@ -155,13 +146,6 @@ max_aim_distance = 30.0
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=948491176]
 layer = 2
 
-[node name="Crosshairs" type="Sprite2D" parent="UILayer" unique_id=1640048456 node_paths=PackedStringArray("player")]
-visible = false
-scale = Vector2(0.1, 0.1)
-texture = SubResource("GradientTexture2D_j5buv")
-script = ExtResource("2_32x6h")
-player = NodePath("../../Player")
-
 [node name="RichTextLabel" type="RichTextLabel" parent="UILayer" unique_id=1969874316]
 offset_right = 233.0
 offset_bottom = 127.0
@@ -213,6 +197,11 @@ script = ExtResource("4_f1ull")
 [node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=1550161280 node_paths=PackedStringArray("camera")]
 script = ExtResource("5_qitcu")
 camera = NodePath("../Camera3D")
+
+[node name="Crosshairs" type="Node2D" parent="WorldSpaceLayer" unique_id=1214338987 node_paths=PackedStringArray("player")]
+z_index = 2
+script = ExtResource("2_32x6h")
+player = NodePath("../../Player")
 
 [node name="VisionSystem" type="Node2D" parent="WorldSpaceLayer" unique_id=391379099]
 

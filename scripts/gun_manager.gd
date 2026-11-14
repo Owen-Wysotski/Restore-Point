@@ -22,7 +22,8 @@ func shoot():
 	query.collision_mask = collision_mask
 	
 	var dir3 := -actor.transform.basis.z 
-	query.to = actor.global_position + dir3 * max_range
+	var rotated = dir3.rotated(Vector3.UP, randf_range(-actor.accuracy,actor.accuracy))
+	query.to = actor.global_position + rotated * max_range
 	
 	var result := space.intersect_ray(query)
 	

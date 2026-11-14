@@ -9,6 +9,9 @@ var speed_level : int = 2
 @export var animation_tree: AnimationTree
 var distance_to_target = Vector3.ZERO
 
+@export var default_accuracy := 0.5
+var accuracy : float = 0.0 #angle in degrees that shots vary from center line (plus or minus)
+
 func _ready() -> void:
 	Signals.emit_signal("speed_change",speed_level)
 
@@ -51,6 +54,7 @@ func look_at_mouse(delta) -> void:
 	rotation.y += angle_change
 	
 	distance_to_target = global_position-target
+	accuracy = deg_to_rad(default_accuracy)
 
 func update_locomotion(velocity: Vector3, delta: float) -> void:
 	var direction := velocity.normalized()

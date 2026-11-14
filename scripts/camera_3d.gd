@@ -18,10 +18,8 @@ func sync_camera():
 		global_position.x = player.global_position.x
 		global_position.z = player.global_position.z
 	
-	var target_dir2 = Vector2(player.distance_to_target.x,player.distance_to_target.z).normalized()
-	
 	#offset camera in view direction
-	var unit_vec =  target_dir2# Vector2.from_angle(-player.rotation.y+PI/2)
+	var unit_vec = Vector2(player.distance_to_target.x,player.distance_to_target.z).normalized()
 	
 	#if aiming, increase camera offset
 	if Input.is_action_pressed("aim"):

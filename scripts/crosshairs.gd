@@ -1,14 +1,17 @@
-extends Sprite2D
+extends Node2D
 
-
+@export var minimum_size :float=0.03
 @export var player : CharacterBody3D
 
-func _process(_delta):
-	global_position = get_global_mouse_position()
-	#queue_redraw()
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
-#this does not work
-#func _draw():
-	#var player2 = Vector2(player.position.x,player.position.z)
-	#var screen = get_global_transform_with_canvas() * player2
-	#draw_line(screen,global_position,Color.RED)
+func _process(_delta):
+	position = get_global_mouse_position()
+	queue_redraw()
+
+
+func _draw() -> void:
+	var radius = player.distance_to_target.length() * rad_to_deg(tan(deg_to_rad(player.accuracy)))
+	radius = clampf(radius,minimum_size,30)
+	draw_circle(Vector2.ZERO,radius,Color.WHITE,false)
