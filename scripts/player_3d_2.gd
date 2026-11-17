@@ -72,11 +72,11 @@ func update_locomotion(velocity: Vector3, delta: float) -> void:
 	var direction := velocity.normalized()
 	var local_direction := global_transform.basis.inverse() * direction
 	var blend_position := Vector2(local_direction.x, -local_direction.z)
-	var current_position := Vector2(animation_tree.get("parameters/blend_position"))
+	var current_position := Vector2(animation_tree.get("parameters/BlendSpace2D/blend_position"))
 	var smoothing := 10.0
 	var weight := 1.0 - exp(-smoothing * delta)
-	animation_tree.set("parameters/TimeScale/scale", 3.0) #Why won't this work??
-	animation_tree.set("parameters/blend_position", current_position.lerp(blend_position, weight))
+	animation_tree.set("parameters/TimeScale/scale", 3.0) # This should work now!
+	animation_tree.set("parameters/BlendSpace2D/blend_position", current_position.lerp(blend_position, weight))
 
 func save_dist():
 	distance_to_target = global_position - mouse_pos_3D
