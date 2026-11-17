@@ -10,7 +10,7 @@ extends Node2D
 
 var wall_corners: Array[PackedVector2Array] = []
 var points: Array[Array]
-var target_pos: Array[Vector2]
+var target_pos: Array[Vector2] = []
 var final_points : Array[Vector2]
 var left_edge
 var right_edge
@@ -113,7 +113,7 @@ func draw_shape():
 
 func _draw():
 	#NOTE: this draws the points from before near and collinear points are removed
-	if debug:
+	if debug and target_pos.size() > 0:
 		var last_point = target_pos[0]
 		for point in target_pos:
 			draw_circle(point,0.1,Color.HOT_PINK,true)
@@ -123,7 +123,7 @@ func _draw():
 		var point_count = 0
 		for point in final_points:
 			point_count+=1
-		print(point_count)
+		#print(point_count)
 
 func merge_close_points(pts: Array[Vector2], epsilon) -> Array[Vector2]:
 	var cleaned: Array[Vector2] = []

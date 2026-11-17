@@ -334,7 +334,8 @@ transform = Transform3D(0.8, 0, 0, 0, 0.93099463, 0, 0, 0, 0.8, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_rigcy")
 surface_material_override/0 = SubResource("StandardMaterial3D_f20b2")
 
-[node name="Player" parent="." unique_id=1954978721 node_paths=PackedStringArray("vision_calculator", "camera", "crosshair") instance=ExtResource("11_1l7ha")]
+[node name="Player" parent="." unique_id=1954978721 node_paths=PackedStringArray("vision_calculator", "camera", "crosshair") groups=["player"] instance=ExtResource("11_1l7ha")]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6625588, 0)
 vision_calculator = NodePath("../WorldSpaceLayer/VisionSystem/VisionCalculator")
 camera = NodePath("../Camera3D")
@@ -345,17 +346,21 @@ script = ExtResource("12_w6y8o")
 material = SubResource("ShaderMaterial_cawg3")
 material2 = SubResource("ShaderMaterial_kje1a")
 
-[node name="Enemy2" parent="enemy_manager" unique_id=1431957257 instance=ExtResource("13_m6s3k")]
+[node name="Enemy2" parent="enemy_manager" unique_id=1431957257 node_paths=PackedStringArray("camera") instance=ExtResource("13_m6s3k")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 14.883429, 1.3250833, 0.5)
+camera = NodePath("../../Camera3D")
 
-[node name="Enemy3" parent="enemy_manager" unique_id=650186992 instance=ExtResource("13_m6s3k")]
+[node name="Enemy3" parent="enemy_manager" unique_id=650186992 node_paths=PackedStringArray("camera") instance=ExtResource("13_m6s3k")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 8.047779, 1.3250833, 5)
+camera = NodePath("../../Camera3D")
 
-[node name="Enemy4" parent="enemy_manager" unique_id=1952885624 instance=ExtResource("13_m6s3k")]
+[node name="Enemy4" parent="enemy_manager" unique_id=1952885624 node_paths=PackedStringArray("camera") instance=ExtResource("13_m6s3k")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.0442295, 1.3250833, 5.073044)
+camera = NodePath("../../Camera3D")
 
-[node name="Enemy5" parent="enemy_manager" unique_id=1762751156 instance=ExtResource("13_m6s3k")]
+[node name="Enemy5" parent="enemy_manager" unique_id=1762751156 node_paths=PackedStringArray("camera") instance=ExtResource("13_m6s3k")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.0259686, 1.3250833, 3.447802)
+camera = NodePath("../../Camera3D")
 
 [editable path="Wall"]
 [editable path="Wall2"]
