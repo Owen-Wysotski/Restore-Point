@@ -22,6 +22,7 @@ var accuracy : float = 0.0 #angle in degrees that shots vary from center line (p
 
 func _ready() -> void:
 	Signals.emit_signal("speed_change",speed_level)
+	animation_tree.set("parameters/TimeScale/scale", speed_level)
 
 func get_input() -> void:
 	var input_direction := Input.get_vector("left", "right", "up", "down")
@@ -29,10 +30,12 @@ func get_input() -> void:
 	if Input.is_action_just_pressed("scroll_down"):
 		if speed_level > 1:
 			speed_level -= 1
+			animation_tree.set("parameters/TimeScale/scale", 1.5 + (speed_level-1)*0.5)
 			Signals.emit_signal("speed_change",speed_level)
 	if Input.is_action_just_pressed("scroll_up"):
 		if speed_level < 4:
 			speed_level += 1
+			animation_tree.set("parameters/TimeScale/scale", speed_level)
 			Signals.emit_signal("speed_change",speed_level)
 	
 	speed = speed_level*3
@@ -75,7 +78,7 @@ func update_locomotion(velocity: Vector3, delta: float) -> void:
 	var current_position := Vector2(animation_tree.get("parameters/BlendSpace2D/blend_position"))
 	var smoothing := 10.0
 	var weight := 1.0 - exp(-smoothing * delta)
-	animation_tree.set("parameters/TimeScale/scale", 3.0) # This should work now!
+	 # This should work now!
 	animation_tree.set("parameters/BlendSpace2D/blend_position", current_position.lerp(blend_position, weight))
 
 func save_dist():
