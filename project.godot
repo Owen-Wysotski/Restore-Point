@@ -28,6 +28,7 @@ window/stretch/aspect="expand"
 
 walls="3D objects that block the player's vision. These must have the get_footprint_corners() method so that the vision system can calculate where to shoot the raycasts"
 enemy=""
+player=""
 
 [input]
 

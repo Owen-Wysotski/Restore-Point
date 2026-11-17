@@ -4,6 +4,13 @@ extends RigidBody3D
 @export var mesh :MeshInstance3D
 @export var mesh2 :MeshInstance3D
 @export var alive = true
+@export var vision_area: Node2D
+@export var wsl = CanvasLayer
+@export var camera = Camera3D
+@export var state_machine : Node
+
+func _ready() -> void:
+	wsl.camera = camera
 
 func damage(amount, location, normal):
 	health -= amount
@@ -14,3 +21,8 @@ func damage(amount, location, normal):
 		if alive:
 			alive = false
 			Signals.emit_signal("enemy_dies")
+
+func _process(delta: float) -> void:
+	vision_area.calculate()
+	wsl.sync(delta)
+	state_machine.update(delta)
