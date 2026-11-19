@@ -49,4 +49,4 @@ func circle_intersects_polygon(circle_center: Vector2, radius: float, polygon: P
 
 
 func _on_navigation_agent_3d_navigation_finished() -> void:
-	transition.emit("Unaware")
+	transition.emit("Scanning")

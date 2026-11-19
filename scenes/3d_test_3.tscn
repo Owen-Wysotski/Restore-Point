@@ -209,7 +209,7 @@ anchor_right = 1.0
 offset_left = -168.0
 offset_bottom = 40.0
 grow_horizontal = 0
-text = "Enemies Alive:"
+text = "Enemies Alive: 4"
 script = ExtResource("4_f1ull")
 
 [node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=1550161280 node_paths=PackedStringArray("camera")]
