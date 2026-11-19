@@ -14,13 +14,15 @@ func update(_delta: float) -> void:
 
 func physics_update(_delta: float) -> void:
 	if actor.alive:
-		var destination = actor.nav.get_next_path_position()
-		var local_destination = destination - actor.global_position
-		local_destination.y = 0
-		var direction = local_destination.normalized()
-	
-		actor.velocity = 5.0*direction
-		actor.move_and_slide()
+			var destination = actor.nav.get_next_path_position()
+			var local_destination = destination - actor.global_position
+			local_destination.y = 0
+			destination.y=actor.global_position.y
+			var direction = local_destination.normalized()
+		
+			actor.velocity = 5.0*direction
+			actor.look_at(destination,Vector3.UP)
+			actor.move_and_slide()
 	
 
 func enter(previous_state_path: String, data := {}) -> void:

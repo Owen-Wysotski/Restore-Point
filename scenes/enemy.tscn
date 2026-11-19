@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cg1mgu23f6hp2" path="res://scenes/pursuing.gd" id="5_nenq2"]
 [ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="5_xwavj"]
 [ext_resource type="Script" uid="uid://cvqy0w8hmoorm" path="res://scenes/scanning.gd" id="6_md484"]
+[ext_resource type="Script" uid="uid://54bv6x0copn3" path="res://scenes/patrolling.gd" id="7_ipns3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k88sn"]
 resource_name = "Alpha_Body_MAT"
@@ -225,8 +226,7 @@ blend_shape_mode = 0
 radius = 0.3
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1479577126 node_paths=PackedStringArray("mesh", "mesh2", "vision_area", "wsl", "state_machine", "nav") groups=["enemy"]]
-collision_layer = 9
-collision_mask = 9
+collision_layer = 8
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_7p1mj")
@@ -729,6 +729,10 @@ metadata/_custom_type_script = "uid://c1kyks8vjgeqa"
 [node name="Scanning" type="Node" parent="StateMachine" unique_id=1699648240]
 script = ExtResource("6_md484")
 scan_speed = 6.0
+metadata/_custom_type_script = "uid://c1kyks8vjgeqa"
+
+[node name="Patrolling" type="Node" parent="StateMachine" unique_id=1726571882]
+script = ExtResource("7_ipns3")
 metadata/_custom_type_script = "uid://c1kyks8vjgeqa"
 
 [node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=2145627864]

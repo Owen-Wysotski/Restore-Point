@@ -16,7 +16,7 @@ func update(delta: float) -> void:
 	timer+=delta*scan_speed
 	
 	if timer >= 2*PI:
-		transition.emit("Unaware")
+		transition.emit("Patrolling")
 	
 	var player = get_tree().get_first_node_in_group("player")
 	if player:

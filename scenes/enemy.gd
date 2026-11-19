@@ -9,6 +9,7 @@ extends CharacterBody3D
 @export var camera = Camera3D
 @export var state_machine : Node
 @export var nav : NavigationAgent3D
+@export var nav_region : NavigationRegion3D
 
 func _ready() -> void:
 	wsl.camera = camera
