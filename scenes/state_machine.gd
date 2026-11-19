@@ -1,7 +1,7 @@
 extends Node
 
 @export var initial_state: State = null
-@export var actor : RigidBody3D
+@export var actor : Node3D
 
 var states = {}
 

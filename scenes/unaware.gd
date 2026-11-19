@@ -1,6 +1,6 @@
 extends State
 
-var actor : RigidBody3D
+var actor : Node3D
 
 func handle_input(_event: InputEvent) -> void:
 	pass

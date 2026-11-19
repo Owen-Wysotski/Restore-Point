@@ -1,4 +1,4 @@
-extends RigidBody3D
+extends CharacterBody3D
 
 @export var health: float = 3.0
 @export var mesh :MeshInstance3D
@@ -8,6 +8,7 @@ extends RigidBody3D
 @export var wsl = CanvasLayer
 @export var camera = Camera3D
 @export var state_machine : Node
+@export var nav : NavigationAgent3D
 
 func _ready() -> void:
 	wsl.camera = camera
@@ -17,10 +18,11 @@ func damage(amount, location, normal):
 	if health <=0:
 		axis_lock_angular_x = false
 		axis_lock_angular_z = false
-		apply_impulse(-normal*20, location-global_position)
+		velocity = -normal*20
 		if alive:
 			alive = false
 			Signals.emit_signal("enemy_dies")
+			queue_free()
 
 func _process(delta: float) -> void:
 	vision_area.calculate()

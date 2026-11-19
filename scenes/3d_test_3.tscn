@@ -28,7 +28,7 @@ sky = SubResource("Sky_rigcy")
 glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_215db"]
-size = Vector3(56.61197, 1, 39.90753)
+size = Vector3(56.61197, 6.92041, 39.90753)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rigcy"]
 height = 2.9541016
@@ -128,6 +128,13 @@ shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_o7ydm"]
+vertices = PackedVector3Array(-4.1479816, 0.82958984, -4.3707657, -3.5479832, 0.82958984, -4.3707657, -3.6479816, 0.82958984, -20.070766, -4.3479824, 0.82958984, -4.170765, -32.147984, 0.82958984, -20.070766, -32.147984, 0.82958984, -3.3707657, -4.3479824, 0.82958984, -3.3707657, 16.352016, 0.82958984, -4.170765, 16.352016, 0.82958984, -3.5707645, 23.852016, 0.82958984, -3.670765, 16.15202, 0.82958984, -4.3707657, 23.852016, 0.82958984, -20.070766, 5.752018, 10.32959, 1.0292339, 5.552017, 10.32959, 1.2292347, 6.4520187, 10.32959, 1.2292347, 6.252018, 10.32959, 1.0292339, 5.752018, 10.32959, -3.5707645, 6.252018, 10.32959, -3.5707645, 6.4520187, 10.32959, -3.7707653, 5.552017, 10.32959, -3.7707653, 16.352016, 0.82958984, 1.0292339, 23.852016, 0.82958984, 1.1292343, -3.6479816, 0.82958984, 19.229237, -3.5479832, 0.82958984, 10.329235, -4.1479816, 0.82958984, 10.329235, -4.3479824, 0.82958984, 10.129234, -32.147984, 0.82958984, 19.229237, -1.6479816, 0.82958984, 1.2292347, -1.3479824, 0.82958984, 1.2292347, -1.1479816, 0.82958984, 0.6292343, -1.8479824, 0.82958984, 0.6292343, 5.1520195, 0.82958984, 0.6292343, 5.1520195, 0.82958984, -3.170765, -3.1479816, 0.82958984, -3.170765, -3.1479816, 0.82958984, 0.6292343, 8.352016, 0.82958984, 1.2292347, 8.6520195, 0.82958984, 1.2292347, 8.852016, 0.82958984, 0.6292343, 8.1520195, 0.82958984, 0.6292343, 15.1520195, 0.82958984, 0.6292343, 15.1520195, 0.82958984, -3.170765, 6.8520164, 0.82958984, -3.170765, 6.8520164, 0.82958984, 0.6292343, -3.747982, 10.32959, 1.0292339, -3.747982, 10.32959, 1.4292355, -3.5479832, 10.32959, 1.3292351, 16.352016, 0.82958984, 1.6292343, 16.15202, 0.82958984, 1.8292351, 15.352016, 0.82958984, 9.529234, 23.852016, 0.82958984, 9.629234, 15.352016, 0.82958984, 1.8292351, -1.8479824, 0.82958984, 6.1292343, -1.6479816, 0.82958984, 6.7292347, -1.3479824, 0.82958984, 6.7292347, -1.1479816, 0.82958984, 6.1292343, -1.8479824, 0.82958984, 1.8292351, -3.1479816, 0.82958984, 1.8292351, -3.1479816, 0.82958984, 6.1292343, 1.6520195, 0.82958984, 2.329235, 2.252018, 0.82958984, 2.1292343, 2.252018, 0.82958984, 1.8292351, -1.1479816, 0.82958984, 1.8292351, 1.6520195, 0.82958984, 6.1292343, 2.8520164, 0.82958984, 2.329235, 8.1520195, 0.82958984, 1.8292351, 8.852016, 0.82958984, 1.8292351, 11.052017, 0.82958984, 3.6292343, 2.8520164, 0.82958984, 3.6292343, 11.052017, 0.82958984, 1.8292351, 14.552017, 10.32959, 1.2292347, 14.6520195, 10.32959, 1.4292355, 14.952019, 10.32959, 1.3292351, 11.352016, 0.82958984, 3.829235, 11.352016, 0.82958984, 4.2292347, 12.1520195, 0.82958984, 4.2292347, 12.352016, 0.82958984, 3.6292343, 14.1520195, 0.82958984, 3.6292343, 14.1520195, 0.82958984, 1.8292351, 2.252018, 10.32959, 4.029234, 2.252018, 10.32959, 4.4292355, 2.4520187, 10.32959, 4.329235, 14.552017, 10.32959, 4.2292347, 14.052017, 10.32959, 4.2292347, 14.252018, 10.32959, 4.4292355, 14.252018, 10.32959, 9.529234, 14.052017, 10.32959, 9.729235, 14.752018, 10.32959, 9.729235, 14.752018, 10.32959, 4.029234, 7.052017, 10.32959, 4.2292347, 7.1520195, 10.32959, 4.4292355, 7.4520187, 10.32959, 4.329235, 11.1520195, 0.82958984, 4.829235, 13.6520195, 0.82958984, 9.129234, 12.352016, 0.82958984, 4.829235, 7.8520164, 0.82958984, 4.829235, 7.8520164, 0.82958984, 9.129234, 13.6520195, 0.82958984, 4.829235, 2.8520164, 0.82958984, 7.1292343, 2.5520172, 0.82958984, 7.329235, 2.5520172, 0.82958984, 9.129234, 6.6520195, 0.82958984, 9.129234, 6.6520195, 0.82958984, 4.829235, 2.8520164, 0.82958984, 4.829235, -3.747982, 10.32959, 6.529234, -3.747982, 10.32959, 6.9292355, -3.5479832, 10.32959, 6.829235, -1.1479816, 0.82958984, 7.329235, -1.8479824, 0.82958984, 7.329235, -3.1479816, 0.82958984, 9.129234, -3.1479816, 0.82958984, 7.329235, 14.352016, 0.82958984, 9.029234, 14.352016, 0.82958984, 9.229235, 14.6520195, 0.82958984, 9.329235, 14.6520195, 0.82958984, 6.829235, 7.052017, 10.32959, 9.629234, 7.4520187, 10.32959, 9.729235, 7.3520164, 10.32959, 9.529234, 15.352016, 0.82958984, 10.129234, 15.1520195, 0.82958984, 10.329235, 14.6520195, 0.82958984, 19.229237, 23.852016, 0.82958984, 19.229237, 14.552017, 0.82958984, 10.329235)
+polygons = [PackedInt32Array(0, 2, 1), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 4), PackedInt32Array(4, 3, 5), PackedInt32Array(3, 6, 5), PackedInt32Array(9, 8, 7), PackedInt32Array(7, 10, 9), PackedInt32Array(9, 10, 11), PackedInt32Array(1, 2, 10), PackedInt32Array(10, 2, 11), PackedInt32Array(15, 14, 12), PackedInt32Array(12, 14, 13), PackedInt32Array(17, 15, 16), PackedInt32Array(16, 15, 12), PackedInt32Array(16, 19, 17), PackedInt32Array(17, 19, 18), PackedInt32Array(8, 9, 20), PackedInt32Array(20, 9, 21), PackedInt32Array(24, 23, 22), PackedInt32Array(24, 22, 25), PackedInt32Array(25, 22, 26), PackedInt32Array(6, 25, 5), PackedInt32Array(5, 25, 26), PackedInt32Array(27, 30, 28), PackedInt32Array(28, 30, 29), PackedInt32Array(31, 29, 32), PackedInt32Array(32, 29, 33), PackedInt32Array(30, 34, 33), PackedInt32Array(29, 30, 33), PackedInt32Array(35, 38, 36), PackedInt32Array(36, 38, 37), PackedInt32Array(39, 37, 40), PackedInt32Array(40, 37, 41), PackedInt32Array(38, 42, 41), PackedInt32Array(37, 38, 41), PackedInt32Array(43, 45, 44), PackedInt32Array(46, 20, 21), PackedInt32Array(46, 21, 47), PackedInt32Array(47, 21, 49), PackedInt32Array(47, 49, 48), PackedInt32Array(48, 50, 47), PackedInt32Array(52, 51, 53), PackedInt32Array(53, 51, 54), PackedInt32Array(54, 51, 55), PackedInt32Array(51, 57, 55), PackedInt32Array(55, 57, 56), PackedInt32Array(59, 58, 60), PackedInt32Array(60, 58, 61), PackedInt32Array(28, 61, 27), PackedInt32Array(27, 61, 55), PackedInt32Array(61, 58, 55), PackedInt32Array(55, 58, 54), PackedInt32Array(54, 58, 62), PackedInt32Array(59, 60, 63), PackedInt32Array(63, 60, 64), PackedInt32Array(36, 65, 35), PackedInt32Array(35, 65, 64), PackedInt32Array(65, 66, 64), PackedInt32Array(64, 66, 63), PackedInt32Array(63, 66, 67), PackedInt32Array(65, 68, 66), PackedInt32Array(71, 70, 69), PackedInt32Array(74, 73, 72), PackedInt32Array(72, 66, 74), PackedInt32Array(74, 66, 75), PackedInt32Array(75, 66, 68), PackedInt32Array(76, 75, 77), PackedInt32Array(77, 75, 68), PackedInt32Array(80, 79, 78), PackedInt32Array(83, 82, 81), PackedInt32Array(86, 85, 84), PackedInt32Array(84, 83, 81), PackedInt32Array(81, 87, 84), PackedInt32Array(84, 87, 86), PackedInt32Array(90, 89, 88), PackedInt32Array(74, 93, 73), PackedInt32Array(73, 93, 91), PackedInt32Array(91, 93, 92), PackedInt32Array(94, 91, 95), PackedInt32Array(95, 91, 92), PackedInt32Array(93, 96, 92), PackedInt32Array(98, 97, 99), PackedInt32Array(99, 97, 100), PackedInt32Array(102, 101, 97), PackedInt32Array(97, 101, 100), PackedInt32Array(103, 105, 104), PackedInt32Array(53, 106, 52), PackedInt32Array(52, 106, 107), PackedInt32Array(98, 99, 106), PackedInt32Array(106, 99, 108), PackedInt32Array(108, 109, 107), PackedInt32Array(108, 107, 106), PackedInt32Array(111, 110, 112), PackedInt32Array(112, 110, 113), PackedInt32Array(116, 115, 114), PackedInt32Array(117, 48, 49), PackedInt32Array(117, 49, 118), PackedInt32Array(118, 49, 120), PackedInt32Array(118, 120, 119), PackedInt32Array(119, 121, 118), PackedInt32Array(23, 121, 22), PackedInt32Array(22, 121, 119)]
+cell_size = 0.1
+agent_radius = 0.3
+vertices_per_polygon = 10.0
 
 [node name="3d test" type="Node3D" unique_id=15049879 node_paths=PackedStringArray("player", "world_canvas", "viewport_canvas", "camera", "vision_calculator", "crosshair")]
 script = ExtResource("1_32x6h")
@@ -259,62 +266,6 @@ script = ExtResource("7_t35j4")
 unseen_area = NodePath("../../../WorldSpaceLayer/VisionSystem/UnseenArea")
 unseen_display = NodePath("../../../WorldSpaceLayer/VisionSystem/Unseen display")
 
-[node name="Wall" parent="." unique_id=1536517412 instance=ExtResource("9_vjdqa")]
-
-[node name="CollisionPolygon3D" parent="Wall" index="0" unique_id=2125872542]
-polygon = PackedVector2Array(-2, 1, -2, 1.5, -4, 1.5, -4, -4, 6, -4, 6, 1.5, -1, 1.5, -1, 1, 5.5, 1, 5.5, -3.5, -3.5, -3.5, -3.5, 1)
-metadata/_edit_group_ = true
-
-[node name="Wall2" parent="." unique_id=1928697786 instance=ExtResource("9_vjdqa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
-
-[node name="CollisionPolygon3D" parent="Wall2" index="0" unique_id=2125872542]
-polygon = PackedVector2Array(-2, 1, -2, 1.5, -4, 1.5, -4, -4, 6, -4, 6, 1.5, -1, 1.5, -1, 1, 5.5, 1, 5.5, -3.5, -3.5, -3.5, -3.5, 1)
-metadata/_edit_group_ = true
-
-[node name="Wall3" parent="." unique_id=228279511 instance=ExtResource("9_vjdqa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
-
-[node name="CollisionPolygon3D" parent="Wall3" index="0" unique_id=2125872542]
-polygon = PackedVector2Array(-4, -4, -4, 1.5, -2, 1.5, -2, 1, -3.5, 1, -3.5, -4)
-metadata/_edit_group_ = true
-
-[node name="Wall4" parent="." unique_id=401070972 instance=ExtResource("9_vjdqa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
-
-[node name="CollisionPolygon3D" parent="Wall4" index="0" unique_id=2125872542]
-polygon = PackedVector2Array(-1, 1.5, -1, 1, 2, 1, 2, -3, 2.5, -3, 2.5, 1.5)
-metadata/_edit_group_ = true
-
-[node name="Wall5" parent="." unique_id=1163999794 instance=ExtResource("9_vjdqa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
-
-[node name="CollisionPolygon3D" parent="Wall5" index="0" unique_id=2125872542]
-polygon = PackedVector2Array(2.5, -1.5, 11, -1.5, 11, -1, 2.5, -1)
-metadata/_edit_group_ = true
-
-[node name="Wall6" parent="." unique_id=1273801924 instance=ExtResource("9_vjdqa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
-
-[node name="CollisionPolygon3D" parent="Wall6" index="0" unique_id=2125872542]
-polygon = PackedVector2Array(7, 4.5, 7, -1, 7.5, -1, 7.5, 4, 14, 4, 14, -1, 12.5, -1, 12.5, -1.5, 14.5, -1.5, 14.5, -4, 15, -4, 15, 4.5)
-metadata/_edit_group_ = true
-
-[node name="Wall7" parent="." unique_id=349814843 instance=ExtResource("9_vjdqa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
-
-[node name="CollisionPolygon3D" parent="Wall7" index="0" unique_id=2125872542]
-polygon = PackedVector2Array(-4.012138, 4.494314, 7, 4.5, 7, 4, -3.5, 4, -3.5, 1.5, -4, 1.5)
-metadata/_edit_group_ = true
-
-[node name="floor" type="StaticBody3D" parent="." unique_id=601657114]
-collision_layer = 11
-collision_mask = 11
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1400773792]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.142, 0, -0.417)
-shape = SubResource("BoxShape3D_215db")
-
 [node name="floor2" type="StaticBody3D" parent="." unique_id=1675281433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6157165, 0)
 collision_layer = 11
@@ -347,25 +298,84 @@ material = SubResource("ShaderMaterial_cawg3")
 material2 = SubResource("ShaderMaterial_kje1a")
 
 [node name="Enemy2" parent="enemy_manager" unique_id=1431957257 node_paths=PackedStringArray("camera") instance=ExtResource("13_m6s3k")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 14.883429, 1.3250833, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.883429, 1.3250833, 0.5)
 camera = NodePath("../../Camera3D")
 
 [node name="Enemy3" parent="enemy_manager" unique_id=650186992 node_paths=PackedStringArray("camera") instance=ExtResource("13_m6s3k")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 8.047779, 1.3250833, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.047779, 1.3250833, 5)
 camera = NodePath("../../Camera3D")
 
 [node name="Enemy4" parent="enemy_manager" unique_id=1952885624 node_paths=PackedStringArray("camera") instance=ExtResource("13_m6s3k")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.0442295, 1.3250833, 5.073044)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0442295, 1.3250833, 5.073044)
 camera = NodePath("../../Camera3D")
 
 [node name="Enemy5" parent="enemy_manager" unique_id=1762751156 node_paths=PackedStringArray("camera") instance=ExtResource("13_m6s3k")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.0259686, 1.3250833, 3.447802)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0259686, 1.3250833, 3.447802)
 camera = NodePath("../../Camera3D")
 
-[editable path="Wall"]
-[editable path="Wall2"]
-[editable path="Wall3"]
-[editable path="Wall4"]
-[editable path="Wall5"]
-[editable path="Wall6"]
-[editable path="Wall7"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=68505383]
+navigation_mesh = SubResource("NavigationMesh_o7ydm")
+
+[node name="Wall" parent="NavigationRegion3D" unique_id=1536517412 instance=ExtResource("9_vjdqa")]
+
+[node name="CollisionPolygon3D" parent="NavigationRegion3D/Wall" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-2, 1, -2, 1.5, -4, 1.5, -4, -4, 6, -4, 6, 1.5, -1, 1.5, -1, 1, 5.5, 1, 5.5, -3.5, -3.5, -3.5, -3.5, 1)
+metadata/_edit_group_ = true
+
+[node name="Wall2" parent="NavigationRegion3D" unique_id=1871468841 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="CollisionPolygon3D" parent="NavigationRegion3D/Wall2" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-2, 1, -2, 1.5, -4, 1.5, -4, -4, 6, -4, 6, 1.5, -1, 1.5, -1, 1, 5.5, 1, 5.5, -3.5, -3.5, -3.5, -3.5, 1)
+metadata/_edit_group_ = true
+
+[node name="Wall3" parent="NavigationRegion3D" unique_id=777464937 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="NavigationRegion3D/Wall3" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-4, -4, -4, 1.5, -2, 1.5, -2, 1, -3.5, 1, -3.5, -4)
+metadata/_edit_group_ = true
+
+[node name="Wall4" parent="NavigationRegion3D" unique_id=183029859 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="NavigationRegion3D/Wall4" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-1, 1.5, -1, 1, 2, 1, 2, -3, 2.5, -3, 2.5, 1.5)
+metadata/_edit_group_ = true
+
+[node name="Wall5" parent="NavigationRegion3D" unique_id=1875736917 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="NavigationRegion3D/Wall5" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(2.5, -1.5, 11, -1.5, 11, -1, 2.5, -1)
+metadata/_edit_group_ = true
+
+[node name="Wall6" parent="NavigationRegion3D" unique_id=380540455 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="NavigationRegion3D/Wall6" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(7, 4.5, 7, -1, 7.5, -1, 7.5, 4, 14, 4, 14, -1, 12.5, -1, 12.5, -1.5, 14.5, -1.5, 14.5, -4, 15, -4, 15, 4.5)
+metadata/_edit_group_ = true
+
+[node name="Wall7" parent="NavigationRegion3D" unique_id=1629850668 instance=ExtResource("9_vjdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="CollisionPolygon3D" parent="NavigationRegion3D/Wall7" index="0" unique_id=2125872542]
+polygon = PackedVector2Array(-4.012138, 4.494314, 7, 4.5, 7, 4, -3.5, 4, -3.5, 1.5, -4, 1.5)
+metadata/_edit_group_ = true
+
+[node name="floor" type="StaticBody3D" parent="NavigationRegion3D" unique_id=601657114]
+collision_layer = 11
+collision_mask = 11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/floor" unique_id=1400773792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.142, -2.960205, -0.417)
+shape = SubResource("BoxShape3D_215db")
+
+[editable path="NavigationRegion3D/Wall"]
+[editable path="NavigationRegion3D/Wall2"]
+[editable path="NavigationRegion3D/Wall3"]
+[editable path="NavigationRegion3D/Wall4"]
+[editable path="NavigationRegion3D/Wall5"]
+[editable path="NavigationRegion3D/Wall6"]
+[editable path="NavigationRegion3D/Wall7"]
