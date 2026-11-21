@@ -1,6 +1,8 @@
 extends State
 
 var actor : Node3D
+var timer : = 0.0
+@export var shot_interval : float
 
 func handle_input(_event: InputEvent) -> void:
 	pass
@@ -10,6 +12,10 @@ func update(_delta: float) -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	
 	if actor.alive:
+		timer += _delta
+		if timer >= shot_interval:
+			timer = 0.0
+			actor.gun_manager.shoot()
 		var target = Vector3(player.global_position.x, actor.global_position.y, player.global_position.z)
 		actor.look_at(target,Vector3.UP)
 	

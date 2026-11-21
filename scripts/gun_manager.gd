@@ -11,8 +11,6 @@ extends Node3D
 func update(_delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		casings.spawn_casing()
-		audio.pitch_scale = randf_range(0.95,1.05)
-		audio.play()
 		shoot()
 
 func shoot():
@@ -37,3 +35,6 @@ func shoot():
 	
 	if result.collider.is_in_group("enemy"):
 		result.collider.damage(1,result.position,result.normal)
+	
+	audio.pitch_scale = randf_range(0.95,1.05)
+	audio.play()

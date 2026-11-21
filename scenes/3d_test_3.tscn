@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://bukbnsmorqgao" path="res://scenes/player.tscn" id="11_1l7ha"]
 [ext_resource type="Script" uid="uid://c23cp84m5bbbm" path="res://scenes/enemy_manager.gd" id="12_w6y8o"]
 [ext_resource type="PackedScene" uid="uid://dasyu6groaco7" path="res://scenes/enemy.tscn" id="13_m6s3k"]
+[ext_resource type="Texture2D" uid="uid://ccei83c14abo4" path="res://materials/wood_floor/WoodFloor051_2K-JPG_Color.jpg" id="15_o7ydm"]
+[ext_resource type="Texture2D" uid="uid://bh2ox25n8to4n" path="res://materials/wood_floor/WoodFloor051_2K-JPG_NormalDX.jpg" id="16_qitcu"]
+[ext_resource type="Texture2D" uid="uid://ctyqg3xshhcag" path="res://materials/wood_floor/WoodFloor051_2K-JPG_Roughness.jpg" id="17_u7rf6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wbflw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -136,6 +139,101 @@ cell_size = 0.1
 agent_radius = 0.4
 vertices_per_polygon = 10.0
 
+[sub_resource type="BoxMesh" id="BoxMesh_o7ydm"]
+size = Vector3(56.61197, 6.92041, 39.90753)
+
+[sub_resource type="Shader" id="Shader_qitcu"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D subviewport_texture : hint_default_white;
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform sampler2D texture_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
+uniform float normal_scale : hint_range(-16.0, 16.0);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+uniform float grey_strength : hint_range(0.0, 1.0) = 1.0;
+uniform float grey_darkness : hint_range(0.0, 1.0) = 0.5;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+
+	// Normal Map: Enabled
+	NORMAL_MAP = texture(texture_normal, base_uv).rgb;
+	NORMAL_MAP_DEPTH = normal_scale;
+	
+	vec4 tex_color = texture(texture_albedo, UV);
+	vec4 vision_color = texture(subviewport_texture, SCREEN_UV);
+	float greyness = grey_strength * (1.0-vision_color.a);
+	float luminance = dot(tex_color.rgb, vec3(0.299, 0.587, 0.114));
+	vec3 gray_color = vec3(luminance);
+	float dark = vision_color.a + grey_darkness;
+	float darkness = clamp(dark,0.0,1.0);
+	
+	ALBEDO = mix(tex_color.rgb, gray_color, greyness) * (darkness);
+	
+}
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_u7rf6"]
+viewport_path = NodePath("MaskShaderTex")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u7rf6"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_qitcu")
+shader_parameter/subviewport_texture = SubResource("ViewportTexture_u7rf6")
+shader_parameter/albedo = Color(0.9945565, 0.8057913, 0.67833513, 1)
+shader_parameter/texture_albedo = ExtResource("15_o7ydm")
+shader_parameter/albedo_texture_size = Vector2i(2048, 2048)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("17_u7rf6")
+shader_parameter/specular = 0.53
+shader_parameter/metallic = 0.0
+shader_parameter/texture_normal = ExtResource("16_qitcu")
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_scale = Vector3(15, 15, 15)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/grey_strength = 0.750000035625
+shader_parameter/grey_darkness = 0.3310000157225
+
 [node name="3d test" type="Node3D" unique_id=15049879 node_paths=PackedStringArray("player", "world_canvas", "viewport_canvas", "camera", "vision_calculator", "crosshair")]
 script = ExtResource("1_32x6h")
 player = NodePath("Player")
@@ -235,12 +333,13 @@ vision_range = 50.0
 [node name="UnseenArea" type="Polygon2D" parent="WorldSpaceLayer/VisionSystem" unique_id=929109328]
 clip_children = 1
 color = Color(0, 0, 0, 0.49411765)
-polygon = PackedVector2Array(-32, 19, 22, 19, 22, -18, -32, -18)
+polygon = PackedVector2Array(-32, 33, 46, 33, 46, -18, -32, -18)
 
 [node name="Unseen display" type="Node2D" parent="WorldSpaceLayer/VisionSystem" unique_id=1351039761]
 z_index = 1
 
 [node name="VisionShape" type="Polygon2D" parent="WorldSpaceLayer/VisionSystem" unique_id=919428204 node_paths=PackedStringArray("unseen_area", "unseen_display")]
+visible = false
 color = Color(1, 1, 1, 0.16078432)
 script = ExtResource("7_t35j4")
 unseen_area = NodePath("../UnseenArea")
@@ -252,7 +351,6 @@ disable_3d = true
 transparent_bg = true
 handle_input_locally = false
 msaa_2d = 3
-screen_space_aa = 1
 size = Vector2i(2, 2)
 render_target_update_mode = 4
 script = ExtResource("8_ep7ee")
@@ -296,20 +394,19 @@ crosshair = NodePath("../WorldSpaceLayer/Crosshairs")
 script = ExtResource("12_w6y8o")
 material = SubResource("ShaderMaterial_cawg3")
 material2 = SubResource("ShaderMaterial_kje1a")
-make_enemies_visible = true
 
 [node name="Enemy2" parent="enemy_manager" unique_id=1431957257 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("13_m6s3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.883429, 1.3250833, 0.5)
+transform = Transform3D(0.7844353, 0, 0.62021065, 0, 1, 0, -0.62021065, 0, 0.7844353, 14.883429, 1.3250833, 0.5)
 camera = NodePath("../../Camera3D")
 nav_region = NodePath("../../NavigationRegion3D")
 
 [node name="Enemy3" parent="enemy_manager" unique_id=650186992 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("13_m6s3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.047779, 1.3250833, 5)
+transform = Transform3D(-0.69868076, 0, -0.71543354, 0, 1, 0, 0.71543354, 0, -0.69868076, 8.047779, 1.3250833, 5)
 camera = NodePath("../../Camera3D")
 nav_region = NodePath("../../NavigationRegion3D")
 
 [node name="Enemy4" parent="enemy_manager" unique_id=1952885624 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("13_m6s3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0442295, 1.3250833, 5.073044)
+transform = Transform3D(-0.7689069, 0, -0.6393607, 0, 1, 0, 0.6393607, 0, -0.7689069, 3.0442295, 1.3250833, 5.073044)
 camera = NodePath("../../Camera3D")
 nav_region = NodePath("../../NavigationRegion3D")
 
@@ -370,12 +467,16 @@ polygon = PackedVector2Array(-4.012138, 4.494314, 7, 4.5, 7, 4, -3.5, 4, -3.5, 1
 metadata/_edit_group_ = true
 
 [node name="floor" type="StaticBody3D" parent="NavigationRegion3D" unique_id=601657114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1345358, 0)
 collision_layer = 11
 collision_mask = 11
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/floor" unique_id=1400773792]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.142, -2.960205, -0.417)
 shape = SubResource("BoxShape3D_215db")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/floor" unique_id=550764529]
+mesh = SubResource("BoxMesh_o7ydm")
+surface_material_override/0 = SubResource("ShaderMaterial_u7rf6")
 
 [editable path="NavigationRegion3D/Wall"]
 [editable path="NavigationRegion3D/Wall2"]

@@ -10,9 +10,13 @@ extends CharacterBody3D
 @export var state_machine : Node
 @export var nav : NavigationAgent3D
 @export var nav_region : NavigationRegion3D
+@export var gun_manager : Node3D
+@export var default_accuracy:float
+var accuracy : float
 
 func _ready() -> void:
 	wsl.camera = camera
+	accuracy = deg_to_rad(default_accuracy)
 
 func damage(amount, location, normal):
 	health -= amount
