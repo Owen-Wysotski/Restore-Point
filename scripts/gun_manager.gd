@@ -11,19 +11,17 @@ extends Node3D
 func update(_delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		casings.spawn_casing()
-		audio.pitch_scale = randf_range(0.95,1.05)
-		audio.play()
 		shoot()
 
 func shoot():
 	var space := actor.get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.new()
-	query.from = actor.global_position
+	query.from = actor.global_position + Vector3.UP
 	query.collision_mask = collision_mask
 	
 	var dir3 := -actor.transform.basis.z 
 	var rotated = dir3.rotated(Vector3.UP, randf_range(-actor.accuracy,actor.accuracy))
-	query.to = actor.global_position + rotated * max_range
+	query.to = actor.global_position + Vector3.UP + rotated * max_range
 	
 	var result := space.intersect_ray(query)
 	
@@ -37,3 +35,6 @@ func shoot():
 	
 	if result.collider.is_in_group("enemy"):
 		result.collider.damage(1,result.position,result.normal)
+	
+	audio.pitch_scale = randf_range(0.95,1.05)
+	audio.play()
