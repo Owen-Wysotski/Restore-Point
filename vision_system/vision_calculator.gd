@@ -19,7 +19,9 @@ var right_edge
 const angle_offset = 0.0005
 
 func _ready() -> void:
-	#this only happens once, so anything that moves needs to sync again
+	wall_points()
+
+func wall_points():
 	for wall in get_tree().get_nodes_in_group("walls"):
 		wall_corners.append(wall.get_poly())
 

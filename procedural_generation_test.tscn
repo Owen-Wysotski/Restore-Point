@@ -1,0 +1,238 @@
+[gd_scene format=3 uid="uid://c5ryvevkqgvtb"]
+
+[ext_resource type="Script" uid="uid://4pjg3ecf8gyu" path="res://procedural_generation.gd" id="1_5eqsh"]
+[ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://scripts/camera_3d.gd" id="2_43kpf"]
+[ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scripts/speed_display.gd" id="3_onemg"]
+[ext_resource type="Script" uid="uid://c2ytqdolmya22" path="res://scenes/enemies.gd" id="4_405sd"]
+[ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="5_bbetp"]
+[ext_resource type="Script" uid="uid://c5d5uxoe7ydxn" path="res://scripts/crosshairs.gd" id="6_75s5u"]
+[ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_system/vision_calculator.gd" id="7_lirib"]
+[ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_system/vision_shape.gd" id="8_erab1"]
+[ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://scripts/sub_viewport.gd" id="9_lfhyi"]
+[ext_resource type="Shader" uid="uid://ck54632nceckq" path="res://scenes/greyscale_vision.gdshader" id="11_43mnu"]
+[ext_resource type="PackedScene" uid="uid://bukbnsmorqgao" path="res://scenes/player.tscn" id="12_bup0i"]
+[ext_resource type="PackedScene" uid="uid://ckb3flpyg57cg" path="res://scenes/wall.tscn" id="15_hjj2y"]
+[ext_resource type="Texture2D" uid="uid://ccei83c14abo4" path="res://materials/wood_floor/WoodFloor051_2K-JPG_Color.jpg" id="16_f2k0t"]
+[ext_resource type="Script" uid="uid://rhtrs7dh66nf" path="res://scenes/manager.gd" id="17_d6en3"]
+[ext_resource type="Texture2D" uid="uid://bh2ox25n8to4n" path="res://materials/wood_floor/WoodFloor051_2K-JPG_NormalDX.jpg" id="17_k0ido"]
+[ext_resource type="Texture2D" uid="uid://ctyqg3xshhcag" path="res://materials/wood_floor/WoodFloor051_2K-JPG_Roughness.jpg" id="18_hwwk0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hvwkf"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_rigcy"]
+sky_material = SubResource("ProceduralSkyMaterial_hvwkf")
+
+[sub_resource type="Environment" id="Environment_7y8ig"]
+background_mode = 2
+sky = SubResource("Sky_rigcy")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dago3"]
+size = Vector3(56.61197, 6.92041, 39.90753)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_8fdif"]
+vertices = PackedVector3Array(-4.1479816, 0.82958984, -4.470765, -3.5479832, 0.82958984, -4.470765, -3.6479816, 0.82958984, -19.970766, -4.447983, 0.82958984, -4.170765, -32.04798, 0.82958984, -19.970766, -32.04798, 0.82958984, -3.3707657, -4.447983, 0.82958984, -3.3707657, 16.452019, 0.82958984, -4.170765, 16.452019, 0.82958984, -3.5707645, 23.752018, 0.82958984, -3.670765, 16.15202, 0.82958984, -4.470765, 23.752018, 0.82958984, -19.970766, 5.752018, 10.32959, -3.670765, 5.752018, 10.32959, 1.1292343, 6.252018, 10.32959, 1.1292343, 6.252018, 10.32959, -3.670765, 16.452019, 0.82958984, 1.0292339, 23.752018, 0.82958984, 1.1292343, -3.6479816, 0.82958984, 19.129234, -3.5479832, 0.82958984, 10.429235, -4.1479816, 0.82958984, 10.429235, -4.447983, 0.82958984, 10.129234, -32.04798, 0.82958984, 19.129234, -1.5479832, 0.82958984, 1.2292347, -1.4479828, 0.82958984, 1.2292347, -1.4479828, 0.82958984, 0.8292351, -1.5479832, 0.82958984, 0.8292351, -3.0479832, 0.82958984, -3.0707645, -3.0479832, 0.82958984, 0.52923393, -1.8479824, 0.82958984, 0.52923393, -1.1479816, 0.82958984, 0.52923393, 5.052017, 0.82958984, 0.52923393, 5.052017, 0.82958984, -3.0707645, 8.452019, 0.82958984, 1.2292347, 8.552017, 0.82958984, 1.2292347, 8.552017, 0.82958984, 0.8292351, 8.452019, 0.82958984, 0.8292351, 6.9520187, 0.82958984, -3.0707645, 6.9520187, 0.82958984, 0.52923393, 8.1520195, 0.82958984, 0.52923393, 8.852016, 0.82958984, 0.52923393, 15.052017, 0.82958984, 0.52923393, 15.052017, 0.82958984, -3.0707645, 16.452019, 0.82958984, 1.6292343, 16.15202, 0.82958984, 1.9292355, 15.452019, 0.82958984, 1.9292355, 15.452019, 0.82958984, 9.529234, 23.752018, 0.82958984, 9.629234, -1.5479832, 0.82958984, 6.7292347, -1.4479828, 0.82958984, 6.7292347, -1.4479828, 0.82958984, 6.329235, -1.5479832, 0.82958984, 6.329235, 1.5520172, 0.82958984, 2.329235, 1.8520164, 0.82958984, 2.029234, -1.1479816, 0.82958984, 1.9292355, 2.252018, 0.82958984, 2.029234, 2.252018, 0.82958984, 1.9292355, -1.4479828, 0.82958984, 1.6292343, -1.5479832, 0.82958984, 1.6292343, -1.8479824, 0.82958984, 1.9292355, -1.1479816, 0.82958984, 6.029234, 1.5520172, 0.82958984, 6.029234, -1.8479824, 0.82958984, 6.029234, -3.0479832, 0.82958984, 1.9292355, -3.0479832, 0.82958984, 6.029234, 2.6520195, 0.82958984, 2.029234, 8.1520195, 0.82958984, 1.9292355, 8.552017, 0.82958984, 1.6292343, 8.452019, 0.82958984, 1.6292343, 11.052017, 0.82958984, 3.529234, 8.852016, 0.82958984, 1.9292355, 2.9520187, 0.82958984, 2.329235, 2.9520187, 0.82958984, 3.529234, 11.052017, 0.82958984, 1.9292355, 11.452019, 0.82958984, 3.829235, 11.452019, 0.82958984, 4.2292347, 12.052017, 0.82958984, 4.2292347, 12.052017, 0.82958984, 3.829235, 12.352016, 0.82958984, 3.529234, 14.052017, 0.82958984, 3.529234, 14.052017, 0.82958984, 1.9292355, 11.452019, 0.82958984, 4.6292343, 12.052017, 0.82958984, 4.6292343, 13.552017, 0.82958984, 9.029234, 13.552017, 0.82958984, 4.9292355, 12.352016, 0.82958984, 4.9292355, 11.1520195, 0.82958984, 4.9292355, 7.9520187, 0.82958984, 4.9292355, 7.9520187, 0.82958984, 9.029234, 14.252018, 10.32959, 4.329235, 14.252018, 10.32959, 9.629234, 14.6520195, 10.32959, 9.629234, 14.6520195, 10.32959, 4.2292347, 2.9520187, 0.82958984, 7.1292343, 2.5520172, 0.82958984, 7.4292355, 2.5520172, 0.82958984, 9.029234, 6.552017, 0.82958984, 9.029234, 6.552017, 0.82958984, 4.9292355, 2.9520187, 0.82958984, 4.9292355, -1.4479828, 0.82958984, 7.1292343, -1.5479832, 0.82958984, 7.1292343, -1.8479824, 0.82958984, 7.4292355, -3.0479832, 0.82958984, 7.4292355, -3.0479832, 0.82958984, 9.029234, -1.1479816, 0.82958984, 7.4292355, 15.452019, 0.82958984, 10.129234, 15.1520195, 0.82958984, 10.429235, 14.6520195, 0.82958984, 19.129234, 23.752018, 0.82958984, 19.129234, 14.552017, 0.82958984, 10.429235)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 4), PackedInt32Array(4, 3, 5), PackedInt32Array(3, 6, 5), PackedInt32Array(9, 8, 7), PackedInt32Array(7, 10, 9), PackedInt32Array(9, 10, 11), PackedInt32Array(1, 2, 10), PackedInt32Array(10, 2, 11), PackedInt32Array(15, 14, 12), PackedInt32Array(12, 14, 13), PackedInt32Array(8, 9, 16), PackedInt32Array(16, 9, 17), PackedInt32Array(20, 19, 18), PackedInt32Array(20, 18, 21), PackedInt32Array(21, 18, 22), PackedInt32Array(6, 21, 5), PackedInt32Array(5, 21, 22), PackedInt32Array(26, 25, 23), PackedInt32Array(23, 25, 24), PackedInt32Array(29, 28, 27), PackedInt32Array(26, 29, 25), PackedInt32Array(25, 29, 30), PackedInt32Array(30, 29, 27), PackedInt32Array(31, 30, 32), PackedInt32Array(32, 30, 27), PackedInt32Array(36, 35, 33), PackedInt32Array(33, 35, 34), PackedInt32Array(39, 38, 37), PackedInt32Array(36, 39, 35), PackedInt32Array(35, 39, 40), PackedInt32Array(40, 39, 37), PackedInt32Array(41, 40, 42), PackedInt32Array(42, 40, 37), PackedInt32Array(43, 16, 17), PackedInt32Array(46, 45, 44), PackedInt32Array(43, 17, 44), PackedInt32Array(44, 17, 47), PackedInt32Array(44, 47, 46), PackedInt32Array(51, 50, 48), PackedInt32Array(48, 50, 49), PackedInt32Array(54, 53, 52), PackedInt32Array(55, 53, 56), PackedInt32Array(56, 53, 54), PackedInt32Array(58, 23, 57), PackedInt32Array(57, 23, 24), PackedInt32Array(54, 52, 59), PackedInt32Array(59, 52, 60), PackedInt32Array(60, 52, 61), PackedInt32Array(58, 57, 59), PackedInt32Array(59, 57, 54), PackedInt32Array(51, 62, 50), PackedInt32Array(50, 62, 60), PackedInt32Array(60, 62, 59), PackedInt32Array(62, 64, 59), PackedInt32Array(59, 64, 63), PackedInt32Array(55, 56, 65), PackedInt32Array(65, 56, 66), PackedInt32Array(68, 33, 67), PackedInt32Array(67, 33, 34), PackedInt32Array(70, 69, 66), PackedInt32Array(66, 69, 71), PackedInt32Array(71, 69, 72), PackedInt32Array(67, 70, 68), PackedInt32Array(68, 70, 66), PackedInt32Array(66, 71, 65), PackedInt32Array(70, 73, 69), PackedInt32Array(77, 76, 74), PackedInt32Array(74, 76, 75), PackedInt32Array(79, 78, 80), PackedInt32Array(80, 78, 73), PackedInt32Array(77, 74, 78), PackedInt32Array(78, 74, 69), PackedInt32Array(78, 69, 73), PackedInt32Array(82, 81, 76), PackedInt32Array(76, 81, 75), PackedInt32Array(85, 84, 83), PackedInt32Array(82, 85, 81), PackedInt32Array(81, 85, 86), PackedInt32Array(86, 85, 83), PackedInt32Array(87, 86, 88), PackedInt32Array(88, 86, 83), PackedInt32Array(90, 89, 91), PackedInt32Array(91, 89, 92), PackedInt32Array(94, 93, 95), PackedInt32Array(95, 93, 96), PackedInt32Array(98, 97, 93), PackedInt32Array(93, 97, 96), PackedInt32Array(100, 48, 99), PackedInt32Array(99, 48, 49), PackedInt32Array(103, 102, 101), PackedInt32Array(100, 99, 101), PackedInt32Array(101, 99, 104), PackedInt32Array(101, 104, 103), PackedInt32Array(94, 95, 104), PackedInt32Array(104, 95, 103), PackedInt32Array(47, 105, 46), PackedInt32Array(105, 47, 106), PackedInt32Array(106, 47, 108), PackedInt32Array(106, 108, 107), PackedInt32Array(107, 109, 106), PackedInt32Array(19, 109, 18), PackedInt32Array(18, 109, 107)]
+cell_size = 0.1
+agent_radius = 0.4
+vertices_per_polygon = 10.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_4bupl"]
+size = Vector3(56.61197, 6.92041, 39.90753)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_blv2a"]
+viewport_path = NodePath("MaskShaderTex")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mpqks"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("11_43mnu")
+shader_parameter/subviewport_texture = SubResource("ViewportTexture_blv2a")
+shader_parameter/albedo = Color(0.9945565, 0.8057913, 0.67833513, 1)
+shader_parameter/texture_albedo = ExtResource("16_f2k0t")
+shader_parameter/albedo_texture_size = Vector2i(2048, 2048)
+shader_parameter/point_size = 1.0
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("18_hwwk0")
+shader_parameter/specular = 0.53
+shader_parameter/metallic = 0.0
+shader_parameter/texture_normal = ExtResource("17_k0ido")
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_scale = Vector3(15, 15, 15)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/grey_strength = 0.750000035625
+shader_parameter/grey_darkness = 0.3310000157225
+
+[node name="ProceduralGenerationTest" type="Node3D" unique_id=1739599962 node_paths=PackedStringArray("vision_calculator", "walls_parent")]
+script = ExtResource("1_5eqsh")
+vision_calculator = NodePath("WorldSpaceLayer/VisionSystem/VisionCalculator")
+walls_parent = NodePath("NavigationRegion3D")
+wall_scene = ExtResource("15_hjj2y")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=825272714]
+environment = SubResource("Environment_7y8ig")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2112989179]
+transform = Transform3D(1, 0, 0, 0, -0.34066072, 0.9401863, 0, -0.9401863, -0.34066072, 0, 2.5663872, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1119028287 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1550.3138, 0)
+projection = 1
+size = 25.0
+script = ExtResource("2_43kpf")
+player = NodePath("../Player")
+aim_offset = 10.0
+max_default_distance = 15.0
+max_aim_distance = 30.0
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1747414290]
+layer = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UILayer" unique_id=845876987]
+offset_right = 233.0
+offset_bottom = 127.0
+text = "Move: WASD
+Aim: Mouse
+Aim far: Right Click
+Shoot: Left Click
+Change Speed: Scroll Wheel"
+
+[node name="SpeedIndicator" type="HBoxContainer" parent="UILayer" unique_id=1458749960 node_paths=PackedStringArray("rects")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_right = 139.0
+grow_vertical = 0
+theme_override_constants/separation = 5
+script = ExtResource("3_onemg")
+rects = [NodePath("1"), NodePath("2"), NodePath("3"), NodePath("4")]
+full_color = Color(0.99912363, 0.76422805, 0.44495198, 1)
+empty_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+
+[node name="1" type="ColorRect" parent="UILayer/SpeedIndicator" unique_id=440678957]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="2" type="ColorRect" parent="UILayer/SpeedIndicator" unique_id=1319788162]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="3" type="ColorRect" parent="UILayer/SpeedIndicator" unique_id=1398126181]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="4" type="ColorRect" parent="UILayer/SpeedIndicator" unique_id=1538288850]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="enemies" type="RichTextLabel" parent="UILayer" unique_id=1853173859]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -168.0
+offset_bottom = 40.0
+grow_horizontal = 0
+text = "Enemies Alive: 4"
+script = ExtResource("4_405sd")
+
+[node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=1743784331 node_paths=PackedStringArray("camera")]
+script = ExtResource("5_bbetp")
+camera = NodePath("../Camera3D")
+
+[node name="Crosshairs" type="Node2D" parent="WorldSpaceLayer" unique_id=1614695390 node_paths=PackedStringArray("player")]
+z_index = 2
+script = ExtResource("6_75s5u")
+player = NodePath("../../Player")
+
+[node name="VisionSystem" type="Node2D" parent="WorldSpaceLayer" unique_id=1307285140]
+
+[node name="VisionCalculator" type="Node2D" parent="WorldSpaceLayer/VisionSystem" unique_id=1816316062 node_paths=PackedStringArray("actor", "vision_shapes")]
+z_index = -5
+position = Vector2(5, 86)
+script = ExtResource("7_lirib")
+actor = NodePath("../../../Player")
+vision_mask = 4
+vision_shapes = [NodePath("../VisionShape"), NodePath("../../../MaskShaderTex/CanvasLayer/VisionShapeTex")]
+vision_range = 50.0
+
+[node name="UnseenArea" type="Polygon2D" parent="WorldSpaceLayer/VisionSystem" unique_id=549287367]
+clip_children = 1
+color = Color(0, 0, 0, 0.49411765)
+polygon = PackedVector2Array(-32, 33, 46, 33, 46, -18, -32, -18)
+
+[node name="Unseen display" type="Node2D" parent="WorldSpaceLayer/VisionSystem" unique_id=1282968000]
+z_index = 1
+
+[node name="VisionShape" type="Polygon2D" parent="WorldSpaceLayer/VisionSystem" unique_id=1940472930 node_paths=PackedStringArray("unseen_area", "unseen_display")]
+visible = false
+color = Color(1, 1, 1, 0.16078432)
+script = ExtResource("8_erab1")
+unseen_area = NodePath("../UnseenArea")
+unseen_display = NodePath("../Unseen display")
+calculating = true
+
+[node name="MaskShaderTex" type="SubViewport" parent="." unique_id=1745264029]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_2d = 3
+size = Vector2i(2, 2)
+render_target_update_mode = 4
+script = ExtResource("9_lfhyi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="MaskShaderTex" unique_id=1008695846 node_paths=PackedStringArray("camera")]
+script = ExtResource("5_bbetp")
+camera = NodePath("../../Camera3D")
+
+[node name="VisionShapeTex" type="Polygon2D" parent="MaskShaderTex/CanvasLayer" unique_id=1473965301 node_paths=PackedStringArray("unseen_area", "unseen_display")]
+script = ExtResource("8_erab1")
+unseen_area = NodePath("../../../WorldSpaceLayer/VisionSystem/UnseenArea")
+unseen_display = NodePath("../../../WorldSpaceLayer/VisionSystem/Unseen display")
+
+[node name="floor2" type="StaticBody3D" parent="." unique_id=716035350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6157165, 0)
+collision_layer = 11
+collision_mask = 11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor2" unique_id=1028761204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.142, 0, -0.417)
+shape = SubResource("BoxShape3D_dago3")
+
+[node name="Player" parent="." unique_id=1954978721 node_paths=PackedStringArray("vision_calculator", "camera", "crosshair") groups=["player"] instance=ExtResource("12_bup0i")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.663, 2)
+vision_calculator = NodePath("../WorldSpaceLayer/VisionSystem/VisionCalculator")
+camera = NodePath("../Camera3D")
+crosshair = NodePath("../WorldSpaceLayer/Crosshairs")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1711788393]
+navigation_mesh = SubResource("NavigationMesh_8fdif")
+
+[node name="floor" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1446200441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1345358, 0)
+collision_layer = 11
+collision_mask = 11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/floor" unique_id=362749702]
+shape = SubResource("BoxShape3D_dago3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/floor" unique_id=1552514009]
+mesh = SubResource("BoxMesh_4bupl")
+surface_material_override/0 = SubResource("ShaderMaterial_mpqks")
+
+[node name="3d test" type="Node3D" parent="." unique_id=15049879 node_paths=PackedStringArray("player", "world_canvas", "viewport_canvas", "camera", "vision_calculator", "crosshair")]
+script = ExtResource("17_d6en3")
+player = NodePath("../Player")
+world_canvas = NodePath("../WorldSpaceLayer")
+viewport_canvas = NodePath("../MaskShaderTex/CanvasLayer")
+camera = NodePath("../Camera3D")
+vision_calculator = NodePath("../WorldSpaceLayer/VisionSystem/VisionCalculator")
+crosshair = NodePath("../WorldSpaceLayer/Crosshairs")

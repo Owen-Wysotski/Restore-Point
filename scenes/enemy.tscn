@@ -748,14 +748,15 @@ z_index = -5
 script = ExtResource("5_c4w8v")
 actor = NodePath("../..")
 vision_mask = 4
+debug = true
+fov_angle = 1.5
 vision_range = 50.0
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=195166480]
 avoidance_enabled = true
 
-[node name="GunManager" type="Node3D" parent="." unique_id=928829443 node_paths=PackedStringArray("casings", "audio", "actor")]
+[node name="GunManager" type="Node3D" parent="." unique_id=928829443 node_paths=PackedStringArray("audio", "actor")]
 script = ExtResource("10_otmr2")
-casings = NodePath("")
 audio = NodePath("AudioStreamPlayer")
 actor = NodePath("..")
 collision_mask = 5

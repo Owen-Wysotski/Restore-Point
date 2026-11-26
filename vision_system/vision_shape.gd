@@ -5,6 +5,7 @@ var unseen_polys : Array[PackedVector2Array]
 @export var unseen_display : Node2D
 @export var calculating := false
 @export var debug := false
+@export var unseen_material : Material
 
 func update_vision(points:Array[Vector2]):
 	if Geometry2D.triangulate_polygon(PackedVector2Array(points)).is_empty():
@@ -69,6 +70,7 @@ func calculate_unseen_shape(points):
 			poly.color = Color.BLACK
 			unseen_display.add_child(poly)
 			count+=1
+			poly.material = unseen_material
 	
 	#Store the new polygon shapes so that the next frame can subtract from it
 	unseen_polys = collinear_removed
