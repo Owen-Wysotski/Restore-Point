@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://scripts/sub_viewport.gd" id="9_lfhyi"]
 [ext_resource type="Shader" uid="uid://ck54632nceckq" path="res://scenes/greyscale_vision.gdshader" id="11_43mnu"]
 [ext_resource type="PackedScene" uid="uid://bukbnsmorqgao" path="res://scenes/player.tscn" id="12_bup0i"]
+[ext_resource type="Script" uid="uid://c23cp84m5bbbm" path="res://scenes/enemy_manager.gd" id="13_gw4mn"]
+[ext_resource type="PackedScene" uid="uid://dasyu6groaco7" path="res://scenes/enemy.tscn" id="14_k0ppb"]
 [ext_resource type="PackedScene" uid="uid://ckb3flpyg57cg" path="res://scenes/wall.tscn" id="15_hjj2y"]
 [ext_resource type="Texture2D" uid="uid://ccei83c14abo4" path="res://materials/wood_floor/WoodFloor051_2K-JPG_Color.jpg" id="16_f2k0t"]
 [ext_resource type="Script" uid="uid://rhtrs7dh66nf" path="res://scenes/manager.gd" id="17_d6en3"]
@@ -33,14 +35,14 @@ glow_enabled = true
 size = Vector3(56.61197, 6.92041, 39.90753)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_8fdif"]
-vertices = PackedVector3Array(-4.1479816, 0.82958984, -4.470765, -3.5479832, 0.82958984, -4.470765, -3.6479816, 0.82958984, -19.970766, -4.447983, 0.82958984, -4.170765, -32.04798, 0.82958984, -19.970766, -32.04798, 0.82958984, -3.3707657, -4.447983, 0.82958984, -3.3707657, 16.452019, 0.82958984, -4.170765, 16.452019, 0.82958984, -3.5707645, 23.752018, 0.82958984, -3.670765, 16.15202, 0.82958984, -4.470765, 23.752018, 0.82958984, -19.970766, 5.752018, 10.32959, -3.670765, 5.752018, 10.32959, 1.1292343, 6.252018, 10.32959, 1.1292343, 6.252018, 10.32959, -3.670765, 16.452019, 0.82958984, 1.0292339, 23.752018, 0.82958984, 1.1292343, -3.6479816, 0.82958984, 19.129234, -3.5479832, 0.82958984, 10.429235, -4.1479816, 0.82958984, 10.429235, -4.447983, 0.82958984, 10.129234, -32.04798, 0.82958984, 19.129234, -1.5479832, 0.82958984, 1.2292347, -1.4479828, 0.82958984, 1.2292347, -1.4479828, 0.82958984, 0.8292351, -1.5479832, 0.82958984, 0.8292351, -3.0479832, 0.82958984, -3.0707645, -3.0479832, 0.82958984, 0.52923393, -1.8479824, 0.82958984, 0.52923393, -1.1479816, 0.82958984, 0.52923393, 5.052017, 0.82958984, 0.52923393, 5.052017, 0.82958984, -3.0707645, 8.452019, 0.82958984, 1.2292347, 8.552017, 0.82958984, 1.2292347, 8.552017, 0.82958984, 0.8292351, 8.452019, 0.82958984, 0.8292351, 6.9520187, 0.82958984, -3.0707645, 6.9520187, 0.82958984, 0.52923393, 8.1520195, 0.82958984, 0.52923393, 8.852016, 0.82958984, 0.52923393, 15.052017, 0.82958984, 0.52923393, 15.052017, 0.82958984, -3.0707645, 16.452019, 0.82958984, 1.6292343, 16.15202, 0.82958984, 1.9292355, 15.452019, 0.82958984, 1.9292355, 15.452019, 0.82958984, 9.529234, 23.752018, 0.82958984, 9.629234, -1.5479832, 0.82958984, 6.7292347, -1.4479828, 0.82958984, 6.7292347, -1.4479828, 0.82958984, 6.329235, -1.5479832, 0.82958984, 6.329235, 1.5520172, 0.82958984, 2.329235, 1.8520164, 0.82958984, 2.029234, -1.1479816, 0.82958984, 1.9292355, 2.252018, 0.82958984, 2.029234, 2.252018, 0.82958984, 1.9292355, -1.4479828, 0.82958984, 1.6292343, -1.5479832, 0.82958984, 1.6292343, -1.8479824, 0.82958984, 1.9292355, -1.1479816, 0.82958984, 6.029234, 1.5520172, 0.82958984, 6.029234, -1.8479824, 0.82958984, 6.029234, -3.0479832, 0.82958984, 1.9292355, -3.0479832, 0.82958984, 6.029234, 2.6520195, 0.82958984, 2.029234, 8.1520195, 0.82958984, 1.9292355, 8.552017, 0.82958984, 1.6292343, 8.452019, 0.82958984, 1.6292343, 11.052017, 0.82958984, 3.529234, 8.852016, 0.82958984, 1.9292355, 2.9520187, 0.82958984, 2.329235, 2.9520187, 0.82958984, 3.529234, 11.052017, 0.82958984, 1.9292355, 11.452019, 0.82958984, 3.829235, 11.452019, 0.82958984, 4.2292347, 12.052017, 0.82958984, 4.2292347, 12.052017, 0.82958984, 3.829235, 12.352016, 0.82958984, 3.529234, 14.052017, 0.82958984, 3.529234, 14.052017, 0.82958984, 1.9292355, 11.452019, 0.82958984, 4.6292343, 12.052017, 0.82958984, 4.6292343, 13.552017, 0.82958984, 9.029234, 13.552017, 0.82958984, 4.9292355, 12.352016, 0.82958984, 4.9292355, 11.1520195, 0.82958984, 4.9292355, 7.9520187, 0.82958984, 4.9292355, 7.9520187, 0.82958984, 9.029234, 14.252018, 10.32959, 4.329235, 14.252018, 10.32959, 9.629234, 14.6520195, 10.32959, 9.629234, 14.6520195, 10.32959, 4.2292347, 2.9520187, 0.82958984, 7.1292343, 2.5520172, 0.82958984, 7.4292355, 2.5520172, 0.82958984, 9.029234, 6.552017, 0.82958984, 9.029234, 6.552017, 0.82958984, 4.9292355, 2.9520187, 0.82958984, 4.9292355, -1.4479828, 0.82958984, 7.1292343, -1.5479832, 0.82958984, 7.1292343, -1.8479824, 0.82958984, 7.4292355, -3.0479832, 0.82958984, 7.4292355, -3.0479832, 0.82958984, 9.029234, -1.1479816, 0.82958984, 7.4292355, 15.452019, 0.82958984, 10.129234, 15.1520195, 0.82958984, 10.429235, 14.6520195, 0.82958984, 19.129234, 23.752018, 0.82958984, 19.129234, 14.552017, 0.82958984, 10.429235)
-polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 4), PackedInt32Array(4, 3, 5), PackedInt32Array(3, 6, 5), PackedInt32Array(9, 8, 7), PackedInt32Array(7, 10, 9), PackedInt32Array(9, 10, 11), PackedInt32Array(1, 2, 10), PackedInt32Array(10, 2, 11), PackedInt32Array(15, 14, 12), PackedInt32Array(12, 14, 13), PackedInt32Array(8, 9, 16), PackedInt32Array(16, 9, 17), PackedInt32Array(20, 19, 18), PackedInt32Array(20, 18, 21), PackedInt32Array(21, 18, 22), PackedInt32Array(6, 21, 5), PackedInt32Array(5, 21, 22), PackedInt32Array(26, 25, 23), PackedInt32Array(23, 25, 24), PackedInt32Array(29, 28, 27), PackedInt32Array(26, 29, 25), PackedInt32Array(25, 29, 30), PackedInt32Array(30, 29, 27), PackedInt32Array(31, 30, 32), PackedInt32Array(32, 30, 27), PackedInt32Array(36, 35, 33), PackedInt32Array(33, 35, 34), PackedInt32Array(39, 38, 37), PackedInt32Array(36, 39, 35), PackedInt32Array(35, 39, 40), PackedInt32Array(40, 39, 37), PackedInt32Array(41, 40, 42), PackedInt32Array(42, 40, 37), PackedInt32Array(43, 16, 17), PackedInt32Array(46, 45, 44), PackedInt32Array(43, 17, 44), PackedInt32Array(44, 17, 47), PackedInt32Array(44, 47, 46), PackedInt32Array(51, 50, 48), PackedInt32Array(48, 50, 49), PackedInt32Array(54, 53, 52), PackedInt32Array(55, 53, 56), PackedInt32Array(56, 53, 54), PackedInt32Array(58, 23, 57), PackedInt32Array(57, 23, 24), PackedInt32Array(54, 52, 59), PackedInt32Array(59, 52, 60), PackedInt32Array(60, 52, 61), PackedInt32Array(58, 57, 59), PackedInt32Array(59, 57, 54), PackedInt32Array(51, 62, 50), PackedInt32Array(50, 62, 60), PackedInt32Array(60, 62, 59), PackedInt32Array(62, 64, 59), PackedInt32Array(59, 64, 63), PackedInt32Array(55, 56, 65), PackedInt32Array(65, 56, 66), PackedInt32Array(68, 33, 67), PackedInt32Array(67, 33, 34), PackedInt32Array(70, 69, 66), PackedInt32Array(66, 69, 71), PackedInt32Array(71, 69, 72), PackedInt32Array(67, 70, 68), PackedInt32Array(68, 70, 66), PackedInt32Array(66, 71, 65), PackedInt32Array(70, 73, 69), PackedInt32Array(77, 76, 74), PackedInt32Array(74, 76, 75), PackedInt32Array(79, 78, 80), PackedInt32Array(80, 78, 73), PackedInt32Array(77, 74, 78), PackedInt32Array(78, 74, 69), PackedInt32Array(78, 69, 73), PackedInt32Array(82, 81, 76), PackedInt32Array(76, 81, 75), PackedInt32Array(85, 84, 83), PackedInt32Array(82, 85, 81), PackedInt32Array(81, 85, 86), PackedInt32Array(86, 85, 83), PackedInt32Array(87, 86, 88), PackedInt32Array(88, 86, 83), PackedInt32Array(90, 89, 91), PackedInt32Array(91, 89, 92), PackedInt32Array(94, 93, 95), PackedInt32Array(95, 93, 96), PackedInt32Array(98, 97, 93), PackedInt32Array(93, 97, 96), PackedInt32Array(100, 48, 99), PackedInt32Array(99, 48, 49), PackedInt32Array(103, 102, 101), PackedInt32Array(100, 99, 101), PackedInt32Array(101, 99, 104), PackedInt32Array(101, 104, 103), PackedInt32Array(94, 95, 104), PackedInt32Array(104, 95, 103), PackedInt32Array(47, 105, 46), PackedInt32Array(105, 47, 106), PackedInt32Array(106, 47, 108), PackedInt32Array(106, 108, 107), PackedInt32Array(107, 109, 106), PackedInt32Array(19, 109, 18), PackedInt32Array(18, 109, 107)]
+vertices = PackedVector3Array(-27.905985, 0.65525913, -19.553766, -27.905985, 0.65525913, 48.146233, 55.094017, 0.65525913, 48.146233, 55.094017, 0.65525913, -19.553766)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
 cell_size = 0.1
 agent_radius = 0.4
 vertices_per_polygon = 10.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_4bupl"]
-size = Vector3(56.61197, 6.92041, 39.90753)
+size = Vector3(83.777176, 6.92041, 68.52017)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_blv2a"]
 viewport_path = NodePath("MaskShaderTex")
@@ -70,11 +72,100 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 shader_parameter/grey_strength = 0.750000035625
 shader_parameter/grey_darkness = 0.3310000157225
 
-[node name="ProceduralGenerationTest" type="Node3D" unique_id=1739599962 node_paths=PackedStringArray("vision_calculator", "walls_parent")]
+[sub_resource type="Shader" id="Shader_ktnak"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D subviewport_texture : hint_default_white;
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+	vec4 tex_color = texture(subviewport_texture, SCREEN_UV);
+    ALPHA = tex_color.a;
+}
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_43kpf"]
+viewport_path = NodePath("MaskShaderTex")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onemg"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_ktnak")
+shader_parameter/subviewport_texture = SubResource("ViewportTexture_43kpf")
+shader_parameter/albedo = Color(1, 0.38039216, 0.38039216, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_405sd"]
+viewport_path = NodePath("MaskShaderTex")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bbetp"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_ktnak")
+shader_parameter/subviewport_texture = SubResource("ViewportTexture_405sd")
+shader_parameter/albedo = Color(0.39, 0.39, 0.39, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="ProceduralGenerationTest" type="Node3D" unique_id=1739599962 node_paths=PackedStringArray("vision_calculator", "walls_parent", "navigation_region")]
 script = ExtResource("1_5eqsh")
 vision_calculator = NodePath("WorldSpaceLayer/VisionSystem/VisionCalculator")
 walls_parent = NodePath("NavigationRegion3D")
 wall_scene = ExtResource("15_hjj2y")
+navigation_region = NodePath("NavigationRegion3D")
+enemy_scene = ExtResource("14_k0ppb")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=825272714]
 environment = SubResource("Environment_7y8ig")
@@ -178,6 +269,7 @@ script = ExtResource("8_erab1")
 unseen_area = NodePath("../UnseenArea")
 unseen_display = NodePath("../Unseen display")
 calculating = true
+debug = true
 
 [node name="MaskShaderTex" type="SubViewport" parent="." unique_id=1745264029]
 disable_3d = true
@@ -225,6 +317,7 @@ collision_mask = 11
 shape = SubResource("BoxShape3D_dago3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/floor" unique_id=1552514009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.582603, 0, 14.30632)
 mesh = SubResource("BoxMesh_4bupl")
 surface_material_override/0 = SubResource("ShaderMaterial_mpqks")
 
@@ -236,3 +329,31 @@ viewport_canvas = NodePath("../MaskShaderTex/CanvasLayer")
 camera = NodePath("../Camera3D")
 vision_calculator = NodePath("../WorldSpaceLayer/VisionSystem/VisionCalculator")
 crosshair = NodePath("../WorldSpaceLayer/Crosshairs")
+
+[node name="enemy_manager" type="Node3D" parent="." unique_id=298524459 node_paths=PackedStringArray("camera", "nav_region")]
+script = ExtResource("13_gw4mn")
+material = SubResource("ShaderMaterial_onemg")
+material2 = SubResource("ShaderMaterial_bbetp")
+make_enemies_visible = true
+camera = NodePath("../Camera3D")
+nav_region = NodePath("../NavigationRegion3D")
+
+[node name="Enemy2" parent="enemy_manager" unique_id=1479577126 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("14_k0ppb")]
+transform = Transform3D(0.7844353, 0, 0.62021065, 0, 1, 0, -0.62021065, 0, 0.7844353, 14.883429, 1.3250833, 0.5)
+camera = NodePath("")
+nav_region = NodePath("")
+
+[node name="Enemy3" parent="enemy_manager" unique_id=1227694453 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("14_k0ppb")]
+transform = Transform3D(-0.69868076, 0, -0.71543354, 0, 1, 0, 0.71543354, 0, -0.69868076, 8.047779, 1.3250833, 5)
+camera = NodePath("")
+nav_region = NodePath("")
+
+[node name="Enemy4" parent="enemy_manager" unique_id=1045392085 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("14_k0ppb")]
+transform = Transform3D(-0.7689069, 0, -0.6393607, 0, 1, 0, 0.6393607, 0, -0.7689069, 3.0442295, 1.3250833, 5.073044)
+camera = NodePath("")
+nav_region = NodePath("")
+
+[node name="Enemy5" parent="enemy_manager" unique_id=686861384 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("14_k0ppb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0259686, 1.3250833, 3.447802)
+camera = NodePath("")
+nav_region = NodePath("")

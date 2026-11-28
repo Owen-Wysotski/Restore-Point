@@ -748,7 +748,6 @@ z_index = -5
 script = ExtResource("5_c4w8v")
 actor = NodePath("../..")
 vision_mask = 4
-debug = true
 fov_angle = 1.5
 vision_range = 50.0
 

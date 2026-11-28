@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scripts/speed_display.gd" id="3_o7ydm"]
 [ext_resource type="Script" uid="uid://c2ytqdolmya22" path="res://scenes/enemies.gd" id="4_f1ull"]
 [ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="5_qitcu"]
+[ext_resource type="Texture2D" uid="uid://lme3vfxttm6w" path="res://UI/box.png" id="5_t35j4"]
+[ext_resource type="Script" uid="uid://c7d5peqteicnc" path="res://scenes/weaponselect.gd" id="6_ep7ee"]
 [ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_system/vision_calculator.gd" id="6_u7rf6"]
 [ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_system/vision_shape.gd" id="7_t35j4"]
 [ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://scripts/sub_viewport.gd" id="8_ep7ee"]
@@ -23,12 +25,12 @@
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_rigcy"]
+[sub_resource type="Sky" id="Sky_ep7ee"]
 sky_material = SubResource("ProceduralSkyMaterial_wbflw")
 
 [sub_resource type="Environment" id="Environment_f20b2"]
 background_mode = 2
-sky = SubResource("Sky_rigcy")
+sky = SubResource("Sky_ep7ee")
 glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_215db"]
@@ -261,6 +263,21 @@ offset_bottom = 40.0
 grow_horizontal = 0
 text = "Enemies Alive: 4"
 script = ExtResource("4_f1ull")
+
+[node name="weaponselect" type="NinePatchRect" parent="UILayer" unique_id=1500318215]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -224.0
+offset_right = 267.0
+grow_vertical = 0
+texture = ExtResource("5_t35j4")
+patch_margin_left = 60
+patch_margin_top = 60
+patch_margin_right = 60
+patch_margin_bottom = 60
+script = ExtResource("6_ep7ee")
 
 [node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=1550161280 node_paths=PackedStringArray("camera")]
 script = ExtResource("5_qitcu")
