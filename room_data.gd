@@ -1,8 +1,11 @@
 extends Node
 class_name room_data
+
+# this is a singleton, you can access its data anywhere with RoomData.rooms
+
 var rooms: Dictionary[int, Room] #stores every room with a unique ID
 var occupancy: Dictionary[Vector2i, int] #stores the ids of the room at any given position
-var minimum_size : int = 3
+var minimum_size : int = 3 #minimum room length/height (this is 3 because doors cannot be placed on corners, and every room must have at least one valid door)
 var next_key : int = 0
 
 func add_room(x:int,y:int,w:int,h:int) -> int:

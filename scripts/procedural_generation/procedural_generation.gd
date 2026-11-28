@@ -7,8 +7,7 @@ extends Node3D
 @export var enemy_manager : Node3D
 @export var enemy_scene: PackedScene
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func generate():
 	RoomData.add_room(0,0,randi_range(20,30),randi_range(20,30))
 	RoomData.binary_space_partition(1,4)
 	RoomData.add_doors()
@@ -21,14 +20,27 @@ func _ready() -> void:
 	
 	vision_calculator.wall_points()
 	
-	#navigation_region.bake_navigation_mesh()
+	navigation_region.bake_navigation_mesh()
+	await navigation_region.bake_finished
+	
+	instance_enemy()
+	instance_enemy()
+	instance_enemy()
+	instance_enemy()
+	instance_enemy()
+	instance_enemy()
 	
 	print(RoomData.rooms.size())
 	print(walls_parent.get_children().size())
+	
+	
+	
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func instance_enemy():
+	var room = RoomData.rooms.values().pick_random()
+	var enemy = enemy_scene.instantiate()
+	enemy.position = Vector3(room.x + 1.0,2.0, room.y+1.0)
+	enemy_manager.add_child(enemy)
 
 func instance_room(id:int):
 	var polys = poly_room(RoomData.rooms[id], Vector2(0.25,0.25))

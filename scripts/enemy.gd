@@ -5,8 +5,8 @@ extends CharacterBody3D
 @export var mesh2 :MeshInstance3D
 @export var alive = true
 @export var vision_area: Node2D
-@export var wsl = CanvasLayer
-@export var camera = Camera3D
+@export var wsl : CanvasLayer
+@export var camera : Camera3D
 @export var state_machine : Node
 @export var nav : NavigationAgent3D
 @export var nav_region : NavigationRegion3D
@@ -15,7 +15,6 @@ extends CharacterBody3D
 var accuracy : float
 
 func _ready() -> void:
-	wsl.camera = camera
 	accuracy = deg_to_rad(default_accuracy)
 
 func damage(amount, location, normal):
@@ -29,7 +28,7 @@ func damage(amount, location, normal):
 			Signals.emit_signal("enemy_dies")
 			queue_free()
 
-func _process(delta: float) -> void:
+func update(delta: float) -> void:
 	vision_area.calculate()
 	wsl.sync(delta)
 	state_machine.update(delta)

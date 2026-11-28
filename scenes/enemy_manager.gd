@@ -13,4 +13,10 @@ func create_children():
 			child.mesh.set_surface_override_material(0,material)
 			child.mesh2.set_surface_override_material(0,material2)
 		child.camera = camera
+		child.wsl.camera = camera
 		child.nav_region = nav_region
+
+func update(delta):
+	for child in get_children():
+		pass
+		child.update(delta)

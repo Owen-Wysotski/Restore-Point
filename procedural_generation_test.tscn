@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5ryvevkqgvtb"]
 
-[ext_resource type="Script" uid="uid://4pjg3ecf8gyu" path="res://procedural_generation.gd" id="1_5eqsh"]
+[ext_resource type="Script" uid="uid://4pjg3ecf8gyu" path="res://scripts/procedural_generation/procedural_generation.gd" id="1_5eqsh"]
 [ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://scripts/camera_3d.gd" id="2_43kpf"]
 [ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scripts/speed_display.gd" id="3_onemg"]
 [ext_resource type="Script" uid="uid://c2ytqdolmya22" path="res://scenes/enemies.gd" id="4_405sd"]
@@ -42,7 +42,7 @@ agent_radius = 0.4
 vertices_per_polygon = 10.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_4bupl"]
-size = Vector3(83.777176, 6.92041, 68.52017)
+size = Vector3(57.547565, 6.92041, 52.66536)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_blv2a"]
 viewport_path = NodePath("MaskShaderTex")
@@ -159,12 +159,13 @@ shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
-[node name="ProceduralGenerationTest" type="Node3D" unique_id=1739599962 node_paths=PackedStringArray("vision_calculator", "walls_parent", "navigation_region")]
+[node name="ProceduralGenerationTest" type="Node3D" unique_id=1739599962 node_paths=PackedStringArray("vision_calculator", "walls_parent", "navigation_region", "enemy_manager")]
 script = ExtResource("1_5eqsh")
 vision_calculator = NodePath("WorldSpaceLayer/VisionSystem/VisionCalculator")
 walls_parent = NodePath("NavigationRegion3D")
 wall_scene = ExtResource("15_hjj2y")
 navigation_region = NodePath("NavigationRegion3D")
+enemy_manager = NodePath("enemy_manager")
 enemy_scene = ExtResource("14_k0ppb")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=825272714]
@@ -263,7 +264,6 @@ polygon = PackedVector2Array(-32, 33, 46, 33, 46, -18, -32, -18)
 z_index = 1
 
 [node name="VisionShape" type="Polygon2D" parent="WorldSpaceLayer/VisionSystem" unique_id=1940472930 node_paths=PackedStringArray("unseen_area", "unseen_display")]
-visible = false
 color = Color(1, 1, 1, 0.16078432)
 script = ExtResource("8_erab1")
 unseen_area = NodePath("../UnseenArea")
@@ -317,11 +317,11 @@ collision_mask = 11
 shape = SubResource("BoxShape3D_dago3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/floor" unique_id=1552514009]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.582603, 0, 14.30632)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.697409, 0, 22.233727)
 mesh = SubResource("BoxMesh_4bupl")
 surface_material_override/0 = SubResource("ShaderMaterial_mpqks")
 
-[node name="3d test" type="Node3D" parent="." unique_id=15049879 node_paths=PackedStringArray("player", "world_canvas", "viewport_canvas", "camera", "vision_calculator", "crosshair")]
+[node name="3d test" type="Node3D" parent="." unique_id=15049879 node_paths=PackedStringArray("player", "world_canvas", "viewport_canvas", "camera", "vision_calculator", "crosshair", "enemy_manager", "procedural_gen")]
 script = ExtResource("17_d6en3")
 player = NodePath("../Player")
 world_canvas = NodePath("../WorldSpaceLayer")
@@ -329,31 +329,12 @@ viewport_canvas = NodePath("../MaskShaderTex/CanvasLayer")
 camera = NodePath("../Camera3D")
 vision_calculator = NodePath("../WorldSpaceLayer/VisionSystem/VisionCalculator")
 crosshair = NodePath("../WorldSpaceLayer/Crosshairs")
+enemy_manager = NodePath("../enemy_manager")
+procedural_gen = NodePath("..")
 
 [node name="enemy_manager" type="Node3D" parent="." unique_id=298524459 node_paths=PackedStringArray("camera", "nav_region")]
 script = ExtResource("13_gw4mn")
 material = SubResource("ShaderMaterial_onemg")
 material2 = SubResource("ShaderMaterial_bbetp")
-make_enemies_visible = true
 camera = NodePath("../Camera3D")
 nav_region = NodePath("../NavigationRegion3D")
-
-[node name="Enemy2" parent="enemy_manager" unique_id=1479577126 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("14_k0ppb")]
-transform = Transform3D(0.7844353, 0, 0.62021065, 0, 1, 0, -0.62021065, 0, 0.7844353, 14.883429, 1.3250833, 0.5)
-camera = NodePath("")
-nav_region = NodePath("")
-
-[node name="Enemy3" parent="enemy_manager" unique_id=1227694453 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("14_k0ppb")]
-transform = Transform3D(-0.69868076, 0, -0.71543354, 0, 1, 0, 0.71543354, 0, -0.69868076, 8.047779, 1.3250833, 5)
-camera = NodePath("")
-nav_region = NodePath("")
-
-[node name="Enemy4" parent="enemy_manager" unique_id=1045392085 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("14_k0ppb")]
-transform = Transform3D(-0.7689069, 0, -0.6393607, 0, 1, 0, 0.6393607, 0, -0.7689069, 3.0442295, 1.3250833, 5.073044)
-camera = NodePath("")
-nav_region = NodePath("")
-
-[node name="Enemy5" parent="enemy_manager" unique_id=686861384 node_paths=PackedStringArray("camera", "nav_region") instance=ExtResource("14_k0ppb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0259686, 1.3250833, 3.447802)
-camera = NodePath("")
-nav_region = NodePath("")
