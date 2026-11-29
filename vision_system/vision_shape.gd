@@ -53,7 +53,6 @@ func calculate_unseen_shape(points):
 		if Geometry2D.triangulate_polygon(shape).is_empty():
 			print("an unseen polygon failed to draw")
 			print(shape)
-			pass
 			return
 	
 	#Instantiate polygon nodes to display all resulting polygons

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bcqnl4q3pinlj" path="res://scripts/camera_3d.gd" id="2_43kpf"]
 [ext_resource type="Script" uid="uid://dh6mjfjjqk2py" path="res://scripts/speed_display.gd" id="3_onemg"]
 [ext_resource type="Script" uid="uid://c2ytqdolmya22" path="res://scenes/enemies.gd" id="4_405sd"]
+[ext_resource type="PackedScene" uid="uid://b456osdmlvlqn" path="res://wall_mesh.tscn" id="4_bbetp"]
 [ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="5_bbetp"]
 [ext_resource type="Script" uid="uid://c5d5uxoe7ydxn" path="res://scripts/crosshairs.gd" id="6_75s5u"]
 [ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_system/vision_calculator.gd" id="7_lirib"]
@@ -168,6 +169,7 @@ wall_scene = ExtResource("15_hjj2y")
 navigation_region = NodePath("NavigationRegion3D")
 enemy_manager = NodePath("enemy_manager")
 enemy_scene = ExtResource("14_k0ppb")
+mesh_scene = ExtResource("4_bbetp")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=825272714]
 environment = SubResource("Environment_7y8ig")

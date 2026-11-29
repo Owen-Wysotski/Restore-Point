@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b456osdmlvlqn"]
+
+[node name="wall_mesh" type="CSGPolygon3D" unique_id=121538914]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+depth = 7.0
