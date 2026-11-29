@@ -375,7 +375,7 @@ offset_top = -40.93463
 offset_right = 102.0
 offset_bottom = -0.93463135
 grow_horizontal = 2
-text = "Win Streak = 1"
+text = "Win Streak : 0"
 horizontal_alignment = 1
 
 [node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=1743784331 node_paths=PackedStringArray("camera")]
