@@ -1,5 +1,6 @@
 class_name State extends Node
 
+@warning_ignore("unused_signal")
 signal transition(next_state_path: String, data: Dictionary)
 
 func handle_input(_event: InputEvent) -> void:
@@ -11,7 +12,7 @@ func update(_delta: float) -> void:
 func physics_update(_delta: float) -> void:
 	pass
 
-func enter(previous_state_path: String, data := {}) -> void:
+func enter(_previous_state_path: String, _data := {}) -> void:
 	pass
 
 func exit() -> void:

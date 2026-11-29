@@ -26,7 +26,7 @@ func physics_update(_delta: float) -> void:
 			actor.move_and_slide()
 	
 
-func enter(previous_state_path: String, data := {}) -> void:
+func enter(_previous_state_path: String, _data := {}) -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	actor.nav.target_position = player.global_position
 	

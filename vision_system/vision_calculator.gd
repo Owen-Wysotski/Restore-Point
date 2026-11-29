@@ -126,11 +126,6 @@ func _draw():
 			draw_circle(point,0.1,Color.HOT_PINK,true)
 			draw_line(last_point,point,Color.BLUE)
 			last_point = point
-		
-		var point_count = 0
-		for point in final_points:
-			point_count+=1
-		#print(point_count)
 
 func merge_close_points(pts: Array[Vector2], epsilon) -> Array[Vector2]:
 	var cleaned: Array[Vector2] = []

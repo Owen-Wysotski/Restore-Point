@@ -90,6 +90,10 @@ scroll_down={
 3d_physics/layer_3="vision"
 3d_physics/layer_4="enemy"
 
+[navigation]
+
+3d/default_cell_size=0.1
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

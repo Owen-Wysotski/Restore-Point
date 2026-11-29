@@ -25,8 +25,7 @@ func physics_update(_delta: float) -> void:
 		actor.move_and_slide()
 	
 
-func enter(previous_state_path: String, data := {}) -> void:
-	var player = get_tree().get_first_node_in_group("player")
+func enter(_previous_state_path: String, _data := {}) -> void:
 	actor.nav.target_position = NavigationServer3D.region_get_random_point(actor.nav_region.get_rid(),1,true)
 	
 

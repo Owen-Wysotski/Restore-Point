@@ -18,7 +18,7 @@ var vision_calc_timer = 0
 func _ready() -> void:
 	accuracy = deg_to_rad(default_accuracy)
 
-func damage(amount, location, normal):
+func damage(amount, _location, normal):
 	health -= amount
 	if health <=0:
 		axis_lock_angular_x = false

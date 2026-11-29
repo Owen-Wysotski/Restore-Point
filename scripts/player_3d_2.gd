@@ -43,12 +43,12 @@ func get_input() -> void:
 	velocity = Vector3(input_direction.x, 0.0, input_direction.y) * speed
 
 func look_at_mouse(delta) -> void:
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
 		return
 	
 	var mouse_pos := get_viewport().get_mouse_position()
-	var ray_origin := camera.project_ray_origin(mouse_pos)
+	var ray_origin := cam.project_ray_origin(mouse_pos)
 	var ray_dir := Vector3.DOWN
 	
 	var plane := Plane(Vector3.UP, global_position.y)
@@ -71,20 +71,19 @@ func look_at_mouse(delta) -> void:
 	angle_change = clampf(diff, -turn_speed * delta, turn_speed * delta)
 	rotation.y += angle_change
 
-func update_locomotion(velocity: Vector3, delta: float) -> void:
-	var direction := velocity.normalized()
+func update_locomotion(_velocity: Vector3, delta: float) -> void:
+	var direction := _velocity.normalized()
 	var local_direction := global_transform.basis.inverse() * direction
 	var blend_position := Vector2(local_direction.x, -local_direction.z)
 	var current_position := Vector2(animation_tree.get("parameters/BlendSpace2D/blend_position"))
 	var smoothing := 10.0
 	var weight := 1.0 - exp(-smoothing * delta)
-	 # This should work now!
 	animation_tree.set("parameters/BlendSpace2D/blend_position", current_position.lerp(blend_position, weight))
 
 func save_dist():
 	distance_to_target = global_position - mouse_pos_3D
 
-func move(delta: float) -> void:
+func move(_delta: float) -> void:
 	get_input()
 	move_and_slide()
 	

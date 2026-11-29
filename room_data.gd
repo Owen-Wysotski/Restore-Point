@@ -59,16 +59,16 @@ func split_room(room_id:int, is_vertical:bool) -> Array[int]:
 			new_rooms.append(add_room(room.x,room.y,split,room.h))
 			new_rooms.append(add_room(room.x+split,room.y,room.w-split,room.h))
 		else:
-			return [room_id]
 			print("room was too small to split horizontally")
+			return [room_id]
 	else:
 		if room.h >= minimum_size*2:
 			var split = randi_range(minimum_size,room.h-minimum_size)
 			new_rooms.append(add_room(room.x,room.y,room.w,split))
 			new_rooms.append(add_room(room.x,room.y+split,room.w,room.h-split))
 		else:
-			return [room_id]
 			print("room was too small to split vertically")
+			return [room_id]
 	
 	remove_room(room_id)
 	return new_rooms
@@ -143,7 +143,7 @@ func place_doors_in_adjacent_rooms(room1:Room, room2:Room):
 	
 	for pos in adjacent_to_tile(tile):
 		var roomtest = rooms[occupancy[pos]]
-		if rooms[occupancy[pos]] == room2:
+		if roomtest == room2:
 			tile2 = pos
 	
 	room1.doors[tile] = room2

@@ -21,18 +21,18 @@ func calculate_unseen_shape(points):
 	for child in unseen_display.get_children():
 		child.queue_free()
 	
-	var polygons : Array[PackedVector2Array]
+	var polygons2 : Array[PackedVector2Array]
 	
 	#Subtract vision polygon from unseen poylgon
 	if !unseen_polys:
-		polygons = Geometry2D.clip_polygons(unseen_area.polygon,points)
+		polygons2 = Geometry2D.clip_polygons(unseen_area.polygon,points)
 	else:
-		polygons = []
+		polygons2 = []
 		for shape in unseen_polys:
-			polygons+=Geometry2D.clip_polygons(shape,points)
+			polygons2+=Geometry2D.clip_polygons(shape,points)
 	
 	#remove all holes that result from the subtraction
-	var no_holes :Array[PackedVector2Array] = polygons
+	var no_holes :Array[PackedVector2Array] = polygons2
 	while has_holes(no_holes):
 		no_holes = fix_holes(no_holes)
 	
@@ -56,7 +56,6 @@ func calculate_unseen_shape(points):
 			return
 	
 	#Instantiate polygon nodes to display all resulting polygons
-	var count = 0
 	for shape in collinear_removed:
 		var is_hole = Geometry2D.is_polygon_clockwise(shape)
 		var poly = Polygon2D.new()
@@ -70,7 +69,6 @@ func calculate_unseen_shape(points):
 			if debug:
 				poly.color.a = 0.5
 			unseen_display.add_child(poly)
-			count+=1
 			poly.material = unseen_material
 	
 	#Store the new polygon shapes so that the next frame can subtract from it
@@ -88,10 +86,10 @@ func calculate_unseen_shape(points):
 	if debug:
 		queue_redraw()
 
-func fix_holes(polygons:Array[PackedVector2Array]):
+func fix_holes(polygons_arr:Array[PackedVector2Array]):
 	var holes :Array[PackedVector2Array]= []
 	var no_holes :Array[PackedVector2Array] = []
-	for shape in polygons:
+	for shape in polygons_arr:
 		var is_hole = Geometry2D.is_polygon_clockwise(shape)
 		if is_hole:
 			holes.append(shape)
@@ -100,9 +98,9 @@ func fix_holes(polygons:Array[PackedVector2Array]):
 	Geometry2DUtil.slice_polygons_with_holes(no_holes,holes)
 	return no_holes
 
-func has_holes(polygons:Array[PackedVector2Array]):
-	for polygon in polygons:
-		if Geometry2D.is_polygon_clockwise(polygon):
+func has_holes(polygons_arr:Array[PackedVector2Array]):
+	for shape in polygons_arr:
+		if Geometry2D.is_polygon_clockwise(shape):
 			return true
 	return false
 
