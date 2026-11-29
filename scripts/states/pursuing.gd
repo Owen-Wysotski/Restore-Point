@@ -21,7 +21,8 @@ func physics_update(_delta: float) -> void:
 			var direction = local_destination.normalized()
 		
 			actor.velocity = 5.0*direction
-			actor.look_at(destination,Vector3.UP)
+			if actor.position != destination:
+				actor.look_at(destination,Vector3.UP)
 			actor.move_and_slide()
 	
 

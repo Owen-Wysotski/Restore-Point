@@ -19,7 +19,9 @@ var right_edge
 const angle_offset = 0.0005
 
 func _ready() -> void:
-	#this only happens once, so anything that moves needs to sync again
+	wall_points()
+
+func wall_points():
 	for wall in get_tree().get_nodes_in_group("walls"):
 		wall_corners.append(wall.get_poly())
 
@@ -46,10 +48,12 @@ func populate_points():
 	points.append([global_position, left_edge])
 	points.append([global_position, right_edge])
 	
+	var corner_count = 0
 	for corners in wall_corners:
 		for pointpos in corners:
 			if global_position.distance_to(pointpos) > vision_range:
 				continue
+			corner_count+=1
 			var base_angle = global_position.angle_to_point(pointpos)
 			
 			if fposmod(base_angle - left_edge, PI*2) <= fov_angle:
@@ -58,6 +62,9 @@ func populate_points():
 				points.append([pointpos, base_angle - angle_offset])
 			if fposmod(base_angle + angle_offset - left_edge, PI*2) <= fov_angle:
 				points.append([pointpos, base_angle + angle_offset])
+	
+	if debug:
+		print("Corners seen: " + str(corner_count))
 	
 	points.sort_custom(sort_ascending)
 

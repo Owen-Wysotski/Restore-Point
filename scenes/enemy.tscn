@@ -1,14 +1,14 @@
 [gd_scene format=4 uid="uid://dasyu6groaco7"]
 
-[ext_resource type="Script" uid="uid://xqdrb3nx8m5" path="res://scenes/enemy.gd" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://xqdrb3nx8m5" path="res://scripts/enemy.gd" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://cdekthew3kbw1" path="res://scenes/state_machine.gd" id="2_md0e3"]
-[ext_resource type="Script" uid="uid://b5rn0f4gxbe36" path="res://scenes/unaware.gd" id="3_4ra3w"]
-[ext_resource type="Script" uid="uid://bvpkkedudxi5w" path="res://scenes/engaged.gd" id="4_5uy6h"]
+[ext_resource type="Script" uid="uid://b5rn0f4gxbe36" path="res://scripts/states/unaware.gd" id="3_4ra3w"]
+[ext_resource type="Script" uid="uid://bvpkkedudxi5w" path="res://scripts/states/engaged.gd" id="4_5uy6h"]
 [ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_system/vision_calculator.gd" id="5_c4w8v"]
-[ext_resource type="Script" uid="uid://cg1mgu23f6hp2" path="res://scenes/pursuing.gd" id="5_nenq2"]
+[ext_resource type="Script" uid="uid://cg1mgu23f6hp2" path="res://scripts/states/pursuing.gd" id="5_nenq2"]
 [ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="5_xwavj"]
-[ext_resource type="Script" uid="uid://cvqy0w8hmoorm" path="res://scenes/scanning.gd" id="6_md484"]
-[ext_resource type="Script" uid="uid://54bv6x0copn3" path="res://scenes/patrolling.gd" id="7_ipns3"]
+[ext_resource type="Script" uid="uid://cvqy0w8hmoorm" path="res://scripts/states/scanning.gd" id="6_md484"]
+[ext_resource type="Script" uid="uid://54bv6x0copn3" path="res://scripts/states/patrolling.gd" id="7_ipns3"]
 [ext_resource type="Script" uid="uid://d2wwoybt1e6o7" path="res://scripts/gun_manager.gd" id="10_otmr2"]
 [ext_resource type="PackedScene" uid="uid://bjl31d7h8311" path="res://scenes/sparks.tscn" id="11_wtq4b"]
 [ext_resource type="AudioStream" uid="uid://thexmqrawh8d" path="res://audio/gunshot.wav" id="12_j0cyh"]
@@ -240,6 +240,7 @@ wsl = NodePath("WorldSpaceLayer")
 state_machine = NodePath("StateMachine")
 nav = NodePath("NavigationAgent3D")
 gun_manager = NodePath("GunManager")
+default_accuracy = 5.0
 
 [node name="Skeleton3D" type="Skeleton3D" parent="." unique_id=1795576063]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -748,14 +749,14 @@ z_index = -5
 script = ExtResource("5_c4w8v")
 actor = NodePath("../..")
 vision_mask = 4
+fov_angle = 1.5
 vision_range = 50.0
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=195166480]
 avoidance_enabled = true
 
-[node name="GunManager" type="Node3D" parent="." unique_id=928829443 node_paths=PackedStringArray("casings", "audio", "actor")]
+[node name="GunManager" type="Node3D" parent="." unique_id=928829443 node_paths=PackedStringArray("audio", "actor")]
 script = ExtResource("10_otmr2")
-casings = NodePath("")
 audio = NodePath("AudioStreamPlayer")
 actor = NodePath("..")
 collision_mask = 5
