@@ -5,7 +5,8 @@ class_name room_data
 
 var rooms: Dictionary[int, Room] #stores every room with a unique ID
 var occupancy: Dictionary[Vector2i, int] #stores the ids of the room at any given position
-var minimum_size : int = 3 #minimum room length/height (this is 3 because doors cannot be placed on corners, and every room must have at least one valid door)
+var minimum_size : int = 4 #minimum room length/height
+var minimum_wall_size_for_door : int = 3 #how large a wall needs to be to have a door
 var next_key : int = 0
 
 func add_room(x:int,y:int,w:int,h:int) -> int:
@@ -110,7 +111,7 @@ func valid_adjacencies(room_id:int) -> Array[int]:
 	for pos in array:
 		if occupancy.keys().has(pos):
 			var id = occupancy[pos]
-			if !valids.has(id) and ids.count(id) >= minimum_size:
+			if !valids.has(id) and ids.count(id) >= minimum_wall_size_for_door:
 				valids.append(id)
 	
 	return valids
@@ -125,7 +126,7 @@ func place_doors_in_adjacent_rooms(room1:Room, room2:Room):
 					if rooms[occupancy[tile]] == room2:
 						options.append(pos)
 	
-	if options.size() < minimum_size:
+	if options.size() < minimum_wall_size_for_door:
 		return
 	
 	var valids = []

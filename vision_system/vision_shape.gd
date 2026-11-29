@@ -10,11 +10,11 @@ var unseen_polys : Array[PackedVector2Array]
 func update_vision(points:Array[Vector2]):
 	if Geometry2D.triangulate_polygon(PackedVector2Array(points)).is_empty():
 		print("the vision polygon failed to draw")
-		print(points)
 		pass
 	else:
 		polygon = points
 	if calculating:
+		pass
 		calculate_unseen_shape(points)
 
 func calculate_unseen_shape(points):
@@ -68,6 +68,8 @@ func calculate_unseen_shape(points):
 			unseen_display.add_child(poly)
 		else:
 			poly.color = Color.BLACK
+			if debug:
+				poly.color.a = 0.5
 			unseen_display.add_child(poly)
 			count+=1
 			poly.material = unseen_material
@@ -81,7 +83,7 @@ func calculate_unseen_shape(points):
 		for poly in no_holes:
 			for point in poly:
 				point_count+=1
-		print(point_count)
+		print("Unseen points: " + str(point_count))
 	
 	#Draws over edges and points if enabled (except for one line on each polygon)
 	if debug:

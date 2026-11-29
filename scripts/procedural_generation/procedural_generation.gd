@@ -15,6 +15,8 @@ func generate():
 	for key in RoomData.rooms.keys():
 		all_poly = all_poly + poly_room(RoomData.rooms[key], Vector2(0.25,0.25))
 	
+	all_poly = merge_polygons(all_poly)
+	
 	for poly in all_poly:
 		instance_poly(poly)
 	
@@ -39,8 +41,11 @@ func generate():
 func instance_enemy():
 	var room = RoomData.rooms.values().pick_random()
 	var enemy = enemy_scene.instantiate()
-	enemy.position = Vector3(room.x + 1.0,2.0, room.y+1.0)
 	enemy_manager.add_child(enemy)
+	enemy.position = Vector3(room.x + randf_range(1,room.w-1),1.0, room.y + randf_range(1,room.h-1))
+	var observed_door_pos = room.doors.keys().pick_random()
+	var target = Vector3(observed_door_pos.x, enemy.global_position.y, observed_door_pos.y) + Vector3(0.5,0.0,0.5)
+	enemy.look_at(target, Vector3.UP)
 
 func instance_room(id:int):
 	var polys = poly_room(RoomData.rooms[id], Vector2(0.25,0.25))
@@ -79,3 +84,36 @@ func poly_rect(width:float, height:float, pos: Vector2) -> PackedVector2Array:
 		pos+Vector2(width,height),
 		pos+Vector2(0.0,height),
 	])
+
+static func merge_polygons(polygons: Array[PackedVector2Array]) -> Array[PackedVector2Array]:
+	var result: Array[PackedVector2Array] = []
+	for p in polygons:
+		if p.size() >= 3:
+			result.append(p)
+	
+	var i := 0
+	while i < result.size():
+		var merged_something := false
+		var j := i + 1
+		while j < result.size():
+			var merged := _try_merge(result[i], result[j])
+			if merged.is_empty():
+				j += 1
+				continue
+			
+			result[i] = merged
+			result.remove_at(j)
+			merged_something = true
+			j = i + 1
+		
+		if merged_something:
+			i = 0
+		else:
+			i += 1
+	return result
+
+static func _try_merge(a: PackedVector2Array, b: PackedVector2Array) -> PackedVector2Array:
+	var out: Array[PackedVector2Array] = Geometry2D.merge_polygons(a, b)
+	if out.size() != 1:
+		return PackedVector2Array()
+	return out[0]

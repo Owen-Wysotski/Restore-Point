@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c7e5r50mqtbn6" path="res://scripts/canvas_layer.gd" id="5_bbetp"]
 [ext_resource type="Script" uid="uid://c5d5uxoe7ydxn" path="res://scripts/crosshairs.gd" id="6_75s5u"]
 [ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_system/vision_calculator.gd" id="7_lirib"]
+[ext_resource type="Script" uid="uid://bn6pdbkghkav2" path="res://fps_counter.gd" id="7_onemg"]
 [ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_system/vision_shape.gd" id="8_erab1"]
 [ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://scripts/sub_viewport.gd" id="9_lfhyi"]
 [ext_resource type="Shader" uid="uid://ck54632nceckq" path="res://scenes/greyscale_vision.gdshader" id="11_43mnu"]
@@ -235,6 +236,13 @@ grow_horizontal = 0
 text = "Enemies Alive: 4"
 script = ExtResource("4_405sd")
 
+[node name="fpscounter" type="Label" parent="UILayer" unique_id=1178683271]
+offset_left = 4.0
+offset_top = 121.0
+offset_right = 44.0
+offset_bottom = 144.0
+script = ExtResource("7_onemg")
+
 [node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=1743784331 node_paths=PackedStringArray("camera")]
 script = ExtResource("5_bbetp")
 camera = NodePath("../Camera3D")
@@ -258,7 +266,7 @@ vision_range = 50.0
 [node name="UnseenArea" type="Polygon2D" parent="WorldSpaceLayer/VisionSystem" unique_id=549287367]
 clip_children = 1
 color = Color(0, 0, 0, 0.49411765)
-polygon = PackedVector2Array(-32, 33, 46, 33, 46, -18, -32, -18)
+polygon = PackedVector2Array(-32, 61, 59, 61, 59, -18, -32, -18)
 
 [node name="Unseen display" type="Node2D" parent="WorldSpaceLayer/VisionSystem" unique_id=1282968000]
 z_index = 1
@@ -269,7 +277,6 @@ script = ExtResource("8_erab1")
 unseen_area = NodePath("../UnseenArea")
 unseen_display = NodePath("../Unseen display")
 calculating = true
-debug = true
 
 [node name="MaskShaderTex" type="SubViewport" parent="." unique_id=1745264029]
 disable_3d = true
@@ -317,7 +324,7 @@ collision_mask = 11
 shape = SubResource("BoxShape3D_dago3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/floor" unique_id=1552514009]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.697409, 0, 22.233727)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.697409, -0.3538761, 22.233727)
 mesh = SubResource("BoxMesh_4bupl")
 surface_material_override/0 = SubResource("ShaderMaterial_mpqks")
 
