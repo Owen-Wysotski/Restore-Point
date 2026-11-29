@@ -1,6 +1,6 @@
 extends RichTextLabel
 
-var count = 4
+var count = 6
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,4 +8,4 @@ func _ready() -> void:
 
 func update():
 	count -= 1
-	text = "Enemies Alive: " + str(count)
+	text = "Enemies Remaining: " + str(count)

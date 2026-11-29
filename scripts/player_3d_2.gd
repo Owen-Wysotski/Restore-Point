@@ -16,6 +16,7 @@ var mouse_pos_3D : Vector3
 @export var turn_inaccuracy := 10.0
 
 @export var gun_manager : Node3D
+@export var health := 5.0
 
 
 var accuracy : float = 0.0 #angle in degrees that shots vary from center line (plus or minus)
@@ -92,3 +93,7 @@ func aim(delta: float) -> void:
 	save_dist()
 	update_locomotion(velocity, delta)
 	gun_manager.update(delta)
+
+func damage(amount, _location, _normal):
+	health -= amount
+	Signals.emit_signal("health_change", -amount)

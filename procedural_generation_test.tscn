@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://7yxtr0rks5pl" path="res://vision_system/vision_calculator.gd" id="7_lirib"]
 [ext_resource type="Script" uid="uid://bn6pdbkghkav2" path="res://fps_counter.gd" id="7_onemg"]
 [ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_system/vision_shape.gd" id="8_erab1"]
+[ext_resource type="Script" uid="uid://piyphxcqtxrm" path="res://healthbar.gd" id="9_bbetp"]
 [ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://scripts/sub_viewport.gd" id="9_lfhyi"]
 [ext_resource type="Shader" uid="uid://ck54632nceckq" path="res://scenes/greyscale_vision.gdshader" id="11_43mnu"]
 [ext_resource type="PackedScene" uid="uid://bukbnsmorqgao" path="res://scenes/player.tscn" id="12_bup0i"]
@@ -32,6 +33,48 @@ sky_material = SubResource("ProceduralSkyMaterial_hvwkf")
 background_mode = 2
 sky = SubResource("Sky_rigcy")
 glow_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_215db"]
+bg_color = Color(0.6, 0.03137255, 0.03137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5buv"]
+bg_color = Color(0.45560005, 0.6, 0.14400001, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bbetp"]
+bg_color = Color(0.34164003, 0.52, 0.01039999, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.25338835, 0.37, 0.1443, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_75s5u"]
+bg_color = Color(0.3019608, 0.45882353, 0.007843138, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.25338835, 0.37, 0.1443, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lirib"]
+bg_color = Color(0.4, 0.6117647, 0.011764706, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.25338835, 0.37, 0.1443, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dago3"]
 size = Vector3(56.61197, 6.92041, 39.90753)
@@ -201,11 +244,16 @@ Shoot: Left Click
 Change Speed: Scroll Wheel"
 
 [node name="SpeedIndicator" type="HBoxContainer" parent="UILayer" unique_id=1458749960 node_paths=PackedStringArray("rects")]
-anchors_preset = 2
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -8.0
-offset_right = 139.0
+offset_left = -113.0
+offset_top = -30.0
+offset_right = 26.0
+offset_bottom = -10.0
+grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/separation = 5
 script = ExtResource("3_onemg")
@@ -245,6 +293,90 @@ offset_top = 121.0
 offset_right = 44.0
 offset_bottom = 144.0
 script = ExtResource("7_onemg")
+
+[node name="Healthbar" type="ProgressBar" parent="UILayer" unique_id=1358074071]
+custom_minimum_size = Vector2(100, 0)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -37.0
+offset_right = 115.0
+offset_bottom = -10.0
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_215db")
+theme_override_styles/fill = SubResource("StyleBoxFlat_j5buv")
+max_value = 3.0
+value = 3.0
+show_percentage = false
+script = ExtResource("9_bbetp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UILayer/Healthbar" unique_id=1577757914]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="UILayer" unique_id=270955027]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.75
+offset_top = -27.065384
+offset_right = 56.75
+offset_bottom = 27.065384
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_bbetp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_75s5u")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lirib")
+text = "Restart"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="UILayer/RestartButton" unique_id=1443118870]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -285.0
+offset_top = -122.75
+offset_right = 285.0
+offset_bottom = 122.75
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 40
+text = "YOU DIED"
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UILayer/RestartButton" unique_id=2086122968]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -102.0
+offset_top = -40.93463
+offset_right = 102.0
+offset_bottom = -0.93463135
+grow_horizontal = 2
+text = "Win Streak = 1"
+horizontal_alignment = 1
 
 [node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=1743784331 node_paths=PackedStringArray("camera")]
 script = ExtResource("5_bbetp")
@@ -331,7 +463,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.697409, -0.3538761, 22.233
 mesh = SubResource("BoxMesh_4bupl")
 surface_material_override/0 = SubResource("ShaderMaterial_mpqks")
 
-[node name="3d test" type="Node3D" parent="." unique_id=15049879 node_paths=PackedStringArray("player", "world_canvas", "viewport_canvas", "camera", "vision_calculator", "crosshair", "enemy_manager", "procedural_gen")]
+[node name="main loop" type="Node3D" parent="." unique_id=15049879 node_paths=PackedStringArray("player", "world_canvas", "viewport_canvas", "camera", "vision_calculator", "crosshair", "enemy_manager", "procedural_gen", "restart_button")]
 script = ExtResource("17_d6en3")
 player = NodePath("../Player")
 world_canvas = NodePath("../WorldSpaceLayer")
@@ -341,6 +473,7 @@ vision_calculator = NodePath("../WorldSpaceLayer/VisionSystem/VisionCalculator")
 crosshair = NodePath("../WorldSpaceLayer/Crosshairs")
 enemy_manager = NodePath("../enemy_manager")
 procedural_gen = NodePath("..")
+restart_button = NodePath("../UILayer/RestartButton")
 
 [node name="enemy_manager" type="Node3D" parent="." unique_id=298524459 node_paths=PackedStringArray("camera", "nav_region")]
 script = ExtResource("13_gw4mn")
@@ -348,3 +481,5 @@ material = SubResource("ShaderMaterial_onemg")
 material2 = SubResource("ShaderMaterial_bbetp")
 camera = NodePath("../Camera3D")
 nav_region = NodePath("../NavigationRegion3D")
+
+[connection signal="pressed" from="UILayer/RestartButton" to="main loop" method="_on_button_pressed"]

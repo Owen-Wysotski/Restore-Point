@@ -9,6 +9,11 @@ var minimum_size : int = 4 #minimum room length/height
 var minimum_wall_size_for_door : int = 3 #how large a wall needs to be to have a door
 var next_key : int = 0
 
+func clear():
+	rooms.clear()
+	occupancy.clear()
+	next_key = 0
+
 func add_room(x:int,y:int,w:int,h:int) -> int:
 	next_key+=1
 	var id = next_key

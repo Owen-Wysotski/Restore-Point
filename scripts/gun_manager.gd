@@ -36,5 +36,8 @@ func shoot():
 	if result.collider.is_in_group("enemy"):
 		result.collider.damage(1,result.position,result.normal)
 	
+	if result.collider.is_in_group("player"):
+		result.collider.damage(1,result.position,result.normal)
+	
 	audio.pitch_scale = randf_range(0.95,1.05)
 	audio.play()

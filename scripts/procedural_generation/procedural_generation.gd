@@ -9,6 +9,7 @@ extends Node3D
 @export var mesh_scene : PackedScene
 
 func generate():
+	RoomData.clear()
 	RoomData.add_room(0,0,randi_range(20,30),randi_range(20,30))
 	RoomData.binary_space_partition(1,4)
 	RoomData.add_doors()
