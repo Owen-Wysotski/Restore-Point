@@ -6,6 +6,10 @@ var count = 6
 func _ready() -> void:
 	Signals.connect("enemy_dies", update)
 
+func set_count(value):
+	count = value
+	text = "Enemies Remaining: " + str(count)
+
 func update():
 	count -= 1
 	text = "Enemies Remaining: " + str(count)

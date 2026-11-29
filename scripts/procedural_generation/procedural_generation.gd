@@ -34,12 +34,8 @@ func generate():
 	navigation_region.bake_navigation_mesh()
 	await navigation_region.bake_finished
 	
-	instance_enemy()
-	instance_enemy()
-	instance_enemy()
-	instance_enemy()
-	instance_enemy()
-	instance_enemy()
+	for i in range(6+GameData.successes):
+		instance_enemy()
 
 func instance_poly_mesh(poly):
 	var csg :CSGPolygon3D = mesh_scene.instantiate()

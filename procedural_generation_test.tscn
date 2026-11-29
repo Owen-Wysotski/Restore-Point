@@ -281,10 +281,10 @@ layout_mode = 2
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -168.0
+offset_left = -216.0
 offset_bottom = 40.0
 grow_horizontal = 0
-text = "Enemies Alive: 4"
+text = "Enemies Remaining: 6"
 script = ExtResource("4_405sd")
 
 [node name="fpscounter" type="Label" parent="UILayer" unique_id=1178683271]
@@ -329,6 +329,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RestartButton" type="Button" parent="UILayer" unique_id=270955027]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -474,11 +475,12 @@ enemy_manager = NodePath("../enemy_manager")
 procedural_gen = NodePath("..")
 restart_button = NodePath("../UILayer/RestartButton")
 
-[node name="enemy_manager" type="Node3D" parent="." unique_id=298524459 node_paths=PackedStringArray("camera", "nav_region")]
+[node name="enemy_manager" type="Node3D" parent="." unique_id=298524459 node_paths=PackedStringArray("camera", "nav_region", "enemy_counter")]
 script = ExtResource("13_gw4mn")
 material = SubResource("ShaderMaterial_onemg")
 material2 = SubResource("ShaderMaterial_bbetp")
 camera = NodePath("../Camera3D")
 nav_region = NodePath("../NavigationRegion3D")
+enemy_counter = NodePath("../UILayer/enemies")
 
 [connection signal="pressed" from="UILayer/RestartButton" to="main loop" method="_on_button_pressed"]

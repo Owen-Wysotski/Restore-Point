@@ -6,6 +6,7 @@ extends Node3D
 
 @export var camera : Camera3D
 @export var nav_region : NavigationRegion3D
+@export var enemy_counter : RichTextLabel
 
 func create_children():
 	for child in get_children():
@@ -15,6 +16,8 @@ func create_children():
 		child.camera = camera
 		child.wsl.camera = camera
 		child.nav_region = nav_region
+	enemy_counter.set_count(get_children().size())
+
 
 func update(delta):
 	for child in get_children():
