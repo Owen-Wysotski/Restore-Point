@@ -55,7 +55,12 @@ func instance_poly_mesh(poly):
 	csg.queue_free()
 
 func instance_enemy():
-	var room = RoomData.rooms.values().pick_random()
+	var options : Array[Room] = RoomData.rooms.values()
+	
+	#NOTE:currently hardcoded to check for the top left room. this will need to change later
+	options.erase(RoomData.rooms[RoomData.occupancy[Vector2i(1,1)]])
+	var room = options.pick_random()
+	
 	var enemy = enemy_scene.instantiate()
 	enemy_manager.add_child(enemy)
 	enemy.position = Vector3(room.x + randf_range(1,room.w-1),1.0, room.y + randf_range(1,room.h-1))

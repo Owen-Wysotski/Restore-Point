@@ -11,6 +11,7 @@ var distance_to_target = Vector3.ZERO
 @export var crosshair : Node2D
 
 var mouse_pos_3D : Vector3
+var has_moved = false
 
 @export var default_accuracy := 0.5
 @export var turn_inaccuracy := 10.0
@@ -27,6 +28,8 @@ func _ready() -> void:
 
 func get_input() -> void:
 	var input_direction := Input.get_vector("left", "right", "up", "down")
+	if input_direction != Vector2.ZERO:
+		has_moved = true
 	
 	if Input.is_action_just_pressed("scroll_down"):
 		if speed_level > 1:
