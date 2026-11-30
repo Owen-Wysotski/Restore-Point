@@ -14,11 +14,16 @@ config/name="Restore-Point"
 run/main_scene="uid://c5ryvevkqgvtb"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://maeprsb6kf66"
+
 [autoload]
 
 Signals="*uid://duq8bekoayh4j"
 RoomData="*uid://boscd5oweusyf"
 GameData="*uid://ryijq6ls8a3c"
+AudioManager="*uid://crhetbn763bot"
 
 [display]
 

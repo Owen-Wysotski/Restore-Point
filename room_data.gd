@@ -14,6 +14,12 @@ func clear():
 	occupancy.clear()
 	next_key = 0
 
+func get_room(position) -> Room:
+	var int_pos = Vector2i(position.x, position.z)
+	if occupancy.keys().has(int_pos):
+		return rooms[occupancy[int_pos]]
+	return null
+
 func add_room(x:int,y:int,w:int,h:int) -> int:
 	next_key+=1
 	var id = next_key

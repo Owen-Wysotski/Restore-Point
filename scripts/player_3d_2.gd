@@ -18,6 +18,7 @@ var has_moved = false
 
 @export var gun_manager : Node3D
 @export var health := 5.0
+@export var footsteps : Node3D
 
 
 var accuracy : float = 0.0 #angle in degrees that shots vary from center line (plus or minus)
@@ -89,7 +90,10 @@ func save_dist():
 
 func move(_delta: float) -> void:
 	get_input()
+	
+	var start = global_position
 	move_and_slide()
+	footsteps.moved(start.distance_to(global_position))
 	
 func aim(delta: float) -> void:
 	look_at_mouse(delta)

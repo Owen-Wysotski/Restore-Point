@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://54bv6x0copn3" path="res://scripts/states/patrolling.gd" id="7_ipns3"]
 [ext_resource type="Script" uid="uid://d2wwoybt1e6o7" path="res://scripts/gun_manager.gd" id="10_otmr2"]
 [ext_resource type="PackedScene" uid="uid://bjl31d7h8311" path="res://scenes/sparks.tscn" id="11_wtq4b"]
-[ext_resource type="AudioStream" uid="uid://thexmqrawh8d" path="res://audio/gunshot.wav" id="12_j0cyh"]
+[ext_resource type="AudioStream" uid="uid://btv76f1jt3c4x" path="res://audio/415912__okieactor__heathers-gunshot-effect2.wav" id="12_otmr2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k88sn"]
 resource_name = "Alpha_Body_MAT"
@@ -765,7 +765,7 @@ max_range = 100.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer3D" parent="GunManager" unique_id=1272812253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1540, 0)
-stream = ExtResource("12_j0cyh")
+stream = ExtResource("12_otmr2")
 volume_db = -13.333
 
 [connection signal="navigation_finished" from="NavigationAgent3D" to="StateMachine/Pursuing" method="_on_navigation_agent_3d_navigation_finished"]

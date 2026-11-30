@@ -15,6 +15,7 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7133957, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="sparks" type="CPUParticles3D" unique_id=303841098]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_xxqkp")
 emitting = false
 amount = 10
