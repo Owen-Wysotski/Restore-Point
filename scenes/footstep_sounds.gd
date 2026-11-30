@@ -22,6 +22,6 @@ func play():
 	
 	audio.play()
 
-func get_room_factor(volume: float, min_vol: float = 9.0, max_vol: float = 100.0) -> float:
+func get_room_factor(volume: float, min_vol: float = 9.0, max_vol: float = 90.0) -> float:
 	var clamped := clampf(volume, min_vol, max_vol)
 	return log(clamped / min_vol) / log(max_vol / min_vol)

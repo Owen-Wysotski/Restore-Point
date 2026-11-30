@@ -12,7 +12,9 @@
 [ext_resource type="Script" uid="uid://c0hymqpn28wuy" path="res://vision_system/vision_shape.gd" id="8_erab1"]
 [ext_resource type="Script" uid="uid://piyphxcqtxrm" path="res://healthbar.gd" id="9_bbetp"]
 [ext_resource type="Script" uid="uid://c6oxooh8a7ydu" path="res://scripts/sub_viewport.gd" id="9_lfhyi"]
+[ext_resource type="Script" uid="uid://cqof7hu0n240n" path="res://hit_indicator.gd" id="10_75s5u"]
 [ext_resource type="Shader" uid="uid://ck54632nceckq" path="res://scenes/greyscale_vision.gdshader" id="11_43mnu"]
+[ext_resource type="PackedScene" uid="uid://chkb8yj6qqvf5" path="res://hit_indicator.tscn" id="11_lirib"]
 [ext_resource type="PackedScene" uid="uid://bukbnsmorqgao" path="res://scenes/player.tscn" id="12_bup0i"]
 [ext_resource type="Script" uid="uid://c23cp84m5bbbm" path="res://scenes/enemy_manager.gd" id="13_gw4mn"]
 [ext_resource type="PackedScene" uid="uid://dasyu6groaco7" path="res://scenes/enemy.tscn" id="14_k0ppb"]
@@ -377,6 +379,23 @@ offset_bottom = -0.93463135
 grow_horizontal = 2
 text = "Win Streak : 0"
 horizontal_alignment = 1
+
+[node name="HitIndicators" type="Control" parent="UILayer" unique_id=1718157707]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_75s5u")
+indicator_scene = ExtResource("11_lirib")
 
 [node name="WorldSpaceLayer" type="CanvasLayer" parent="." unique_id=1743784331 node_paths=PackedStringArray("camera")]
 script = ExtResource("5_bbetp")

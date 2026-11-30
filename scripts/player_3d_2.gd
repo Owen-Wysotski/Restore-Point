@@ -101,6 +101,7 @@ func aim(delta: float) -> void:
 	update_locomotion(velocity, delta)
 	gun_manager.update(delta)
 
-func damage(amount, _location, _normal):
+func damage(amount, _location, normal, direction):
 	health -= amount
 	Signals.emit_signal("health_change", -amount)
+	Signals.emit_signal("player_shot", Vector2(direction.x,direction.z).normalized())
