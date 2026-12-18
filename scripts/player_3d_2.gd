@@ -20,6 +20,8 @@ var has_moved = false
 @export var health := 5.0
 @export var footsteps : Node3D
 
+@export var trail_material:Material
+
 
 var accuracy : float = 0.0 #angle in degrees that shots vary from center line (plus or minus)
 

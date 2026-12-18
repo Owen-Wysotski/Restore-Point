@@ -12,8 +12,10 @@ extends CharacterBody3D
 @export var nav_region : NavigationRegion3D
 @export var gun_manager : Node3D
 @export var default_accuracy:float
+@export var trail_material:Material
+
+
 var accuracy : float
-var vision_calc_timer = 0
 
 func _ready() -> void:
 	accuracy = deg_to_rad(default_accuracy)
@@ -30,9 +32,6 @@ func damage(amount, _location, normal):
 			queue_free()
 
 func update(delta: float) -> void:
-	vision_calc_timer+=delta
-	if vision_calc_timer > 0.4:
-		vision_calc_timer = 0.0
-		vision_area.calculate()
+	vision_area.calculate()
 	wsl.sync(delta)
 	state_machine.update(delta)

@@ -15,11 +15,16 @@ var final_points : Array[Vector2]
 var left_edge
 var right_edge
 
+var _query := PhysicsRayQueryParameters3D.new()
+var _ray_result := PhysicsIntersectRayResult3D.new()
 
 const angle_offset = 0.0005
 
 func _ready() -> void:
 	wall_points()
+	_query.collision_mask = vision_mask
+	if actor is CollisionObject3D:
+		_query.exclude = [actor.get_rid()]
 
 func wall_points():
 	for wall in get_tree().get_nodes_in_group("walls"):
@@ -74,26 +79,20 @@ func sort_ascending(a, b):
 func raycasts():
 	target_pos.clear()
 	target_pos.append(Vector2.ZERO)
-	
+
 	var space := actor.get_world_3d().direct_space_state
-	var origin := actor.global_position + Vector3(0,1,0)
-	
-	var query := PhysicsRayQueryParameters3D.new()
-	query.from = origin
-	query.collision_mask = vision_mask
-	if actor is CollisionObject3D:
-		query.exclude = [actor.get_rid()]
-		
+	var origin := actor.global_position + Vector3(0, 1, 0)
+	_query.from = origin
+
 	for point in points:
 		var dir2 := Vector2.from_angle(point[1])
 		var dir3 := Vector3(dir2.x, 0.0, dir2.y)
-		query.to = origin + dir3 * vision_range
-		
-		var result := space.intersect_ray(query)
-		
-		var end : Vector3 = result.position if result else query.to
+		_query.to = origin + dir3 * vision_range
+
+		var hit := space.intersect_ray_into(_query, _ray_result)
+		var end: Vector3 = _ray_result.position if hit else _query.to
 		target_pos.append(to_local(Vector2(end.x, end.z)))
-		
+
 	target_pos.append(Vector2.ZERO)
 
 func draw_shape():

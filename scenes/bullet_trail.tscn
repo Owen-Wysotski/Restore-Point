@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b8r8i11hy6cn5"]
+
+[sub_resource type="Gradient" id="Gradient_7ed8j"]
+offsets = PackedFloat32Array(0, 0.9435666, 0.9909707)
+colors = PackedColorArray(0.88, 0.83688, 0.6952, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Shader" id="Shader_7ed8j"]
+code = "
+shader_type spatial;
+render_mode blend_mix, depth_draw_never, unshaded, cull_disabled;
+uniform sampler2D subviewport_texture : hint_default_white;
+void vertex() {
+	// Billboarding code for trails
+	// CUSTOM0 contains the tangent of the trail and the width
+	if (dot(CUSTOM0.xyz, CUSTOM0.xyz) > 0.0) {
+		vec3 p = (inverse(MODELVIEW_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+		p = VERTEX - p;
+		vec3 t = CUSTOM0.xyz;
+		vec3 binormal = normalize(cross(p, t));
+		vec3 normal = normalize(cross(t, binormal));
+		vec3 tangent = normalize(cross(binormal, normal));
+		VERTEX += CUSTOM0.w * binormal;
+		NORMAL = normal;
+		TANGENT = tangent;
+		BINORMAL = binormal;
+	}
+}
+
+void fragment() {
+	ALBEDO = COLOR.rgb;
+	ALPHA = COLOR.a;
+	vec4 tex_color = texture(subviewport_texture, SCREEN_UV);
+	ALPHA = tex_color.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yj8wl"]
+render_priority = 0
+shader = SubResource("Shader_7ed8j")
+
+[node name="Trail3D" type="Trail3D" unique_id=649311080]
+custom_aabb = AABB(-0.05, -0.05, -0.05, 0.1, 0.1, 0.1)
+lifetime = 0.5
+width = 0.05
+color = Color(1.3991334, 1.3991334, 1.3991334, 1)
+color_gradient = SubResource("Gradient_7ed8j")
+material_mode = 2
+material = SubResource("ShaderMaterial_yj8wl")
+tiling_mode = 0
+tiling_multiplier = 0.5
+min_section_length = 0.05
